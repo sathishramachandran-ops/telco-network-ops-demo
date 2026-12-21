@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Telco AI assistant · Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Demo page. Sample data only. -->
+<style>
+@font-face{font-family:'Inter Tight';src:url(assets/InterTight-variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Source Code Pro';src:url(assets/SourceCodePro-variable.woff2) format('woff2');font-weight:200 900;font-display:swap}
+:root{--oat:#F8F6F1;--white:#fff;--black:#000;--green:#5CC83A;--g1:#454545;--g3:#747474;--g5:#B9B9B9;--g6:#E8E8E8;
+--sans:'Inter Tight',Arial,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--oat);color:var(--black);font-family:var(--sans);font-size:15px;line-height:1.4;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer}
+*{scrollbar-width:thin;scrollbar-color:#B9B9B9 transparent}
+header.top{padding:24px 40px 14px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:none}
+.eyebrow{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow i{width:9px;height:9px;background:var(--green);display:inline-block}
+h1{margin:8px 0 4px;font-weight:600;font-size:36px;letter-spacing:-.025em;line-height:1.05}
+.lead{margin:0;font-size:16px;color:var(--g1);max-width:80ch}
+.nav{display:inline-flex;gap:6px;margin-left:18px}.nav a{font-family:var(--mono);font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--black);text-decoration:none;padding:4px 12px;border-radius:999px;border:1px solid var(--g5);background:var(--white)}.nav a.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.eyebrow{flex-wrap:wrap}
+.grp{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--black);margin:16px 2px 6px;display:flex;align-items:center;gap:8px}.grp i{width:7px;height:7px;background:var(--green);display:inline-block}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 4px}.who button{text-align:left;border:1px solid var(--g6);background:var(--white);border-radius:12px;padding:8px 10px}.who button b{display:block;font-size:13.5px;font-weight:600}.who button span{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--g3)}.who button.on{border-color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
+textarea.tx{width:100%;min-height:92px;border:1px solid var(--g6);border-radius:8px;padding:8px;font-size:12.5px;font-family:var(--sans);resize:vertical}
+.logo{height:32px;width:auto;display:block;background:transparent}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:360px minmax(440px,1fr) 340px;gap:16px;padding:0 40px 12px}
+@media(max-width:1400px){.layout{grid-template-columns:320px minmax(400px,1fr) 290px;padding:0 24px 8px}header.top,footer.foot{padding-left:24px;padding-right:24px}}
+@media(max-height:860px){.lead{display:none}h1{font-size:28px}}
+.col{display:flex;flex-direction:column;min-height:0}
+.col-head{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 2px 8px}
+.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3)}
+.col-body{flex:1;min-height:0;overflow-y:auto}
+.surface{background:var(--white);border:1px solid var(--g6);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.btn{font-family:var(--mono);font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--g5);border-radius:999px;padding:6px 12px;background:var(--white);color:var(--black)}
+.btn:hover{border-color:var(--black)}.btn.solid{background:var(--black);color:var(--white);border-color:var(--black)}
+.col-head .btn{margin-left:auto}
+/* playbooks */
+.pb{border-top:1px solid var(--g6);padding:12px 2px 12px}
+.pb:last-of-type{border-bottom:1px solid var(--g6)}
+.pb-head{all:unset;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:baseline;cursor:pointer;width:100%}
+.pb-n{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--g3)}
+.pb-t{font-size:15px;font-weight:600}
+.pb.open .pb-t{box-shadow:inset 0 -2px 0 var(--black);display:inline}
+.eng{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3)}
+.pb-body{display:none;padding:8px 0 0 38px}
+.pb.open .pb-body{display:block}
+.pb-sum{margin:0 0 10px;font-size:13px;color:var(--g1)}
+.fld{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin:0 0 6px}
+.fld span{font-size:12.5px;color:var(--g1)}
+.fld input,.fld select{width:100%;border:1px solid var(--g6);border-radius:8px;padding:6px 8px;font-size:13px;background:var(--white);color:var(--black)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--black)}
+.run{margin-top:6px}
+.out{margin:8px 0 0;font-size:12px;color:var(--g1)}
+.out b{color:var(--black);font-weight:600}
+.note{font-size:11.5px;color:var(--g3);margin:10px 2px 0}
+/* chat */
+.widget-host{position:relative;flex:1;min-height:0}
+.widget-host agent-widget{position:absolute;inset:0}
+.mid-foot{flex:none;border-top:1px solid var(--g6);padding:7px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3)}
+/* feed */
+.turn{border-top:1px solid var(--g6);padding:10px 2px}
+.turn .who{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3);display:flex;gap:8px;align-items:center}
+.turn .who i{width:7px;height:7px;background:var(--green);display:inline-block}
+.turn p{margin:4px 0 0;font-size:13px;color:var(--g1)}
+.turn .tag{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--g5);border-radius:999px;padding:2px 8px;color:var(--black)}
+.empty{font-size:13px;color:var(--g3);padding:10px 2px}
+.src-state{flex:none;font-size:11.5px;color:var(--g3);padding:8px 2px 0}
+footer.foot{flex:none;display:flex;justify-content:space-between;padding:6px 40px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8B8B8B}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="eyebrow">[ 02 · Telco AI chat ] <i></i><span class="nav"><a href="./">Workflow journeys</a><a class="on" href="chat.html">Assistant chat</a></span></div>
+    <h1>One chat for every Telco AI use case</h1>
+    <p class="lead">Bills, network and device help, plans and boosters, account, network operations, and conversation insight. Pick a use case, edit the details, and send it to the assistant.</p>
+  </div>
+  <img class="logo" src="assets/koreai-logo.png" alt="Kore.ai">
+</header>
+
+<div class="layout">
+  <section class="col" aria-label="Use cases">
+    <div class="col-head label">Use cases</div>
+    <div class="col-body" id="pbs"></div>
+  </section>
+
+  <section class="col" aria-label="Chat">
+    <div class="col-head label">Conversation <button class="btn" id="new-chat" type="button">New conversation</button></div>
+    <div class="surface" style="flex:1">
+      <div class="widget-host">
+        <agent-widget client-session-identifier="true" chat-enabled="true" voice-enabled="false" mode="chat" position="bottom-right"
+          theme='{"assistantName":"Telco AI","launcherWelcomeMessage":"Telco AI assistant.","primaryColor":"#000000","primaryHoverColor":"#000000","primaryForegroundColor":"#ffffff","headerBackgroundColor":"#ffffff","headerTextColor":"#000000","userBubbleColor":"#000000","userBubbleTextColor":"#ffffff","assistantBubbleColor":"#F8F6F1","assistantBubbleTextColor":"#000000","fontFamily":"Inter Tight, Arial, sans-serif","launcherBackgroundColor":"#000000"}'
+          show-branding="false" placeholder="Ask about a bill, your network, a plan, your account or the network"></agent-widget>
+      </div>
+      <div class="mid-foot">Telco AI app · dev · web channel</div>
+    </div>
+  </section>
+
+  <section class="col" aria-label="Behind the chat">
+    <div class="col-head label">Behind the chat <button class="btn" id="clear-feed" type="button">Clear</button></div>
+    <div class="col-body"><div id="turns"></div><div class="empty" id="feed-empty">Each turn appears here with the specialist that answered.</div></div>
+    <div class="src-state" id="src-state">Events reported by the web channel. Workflow steps run on the platform.</div>
+  </section>
+</div>
+
+<footer class="foot"><span>© 2026 KORE.AI · ALL RIGHTS RESERVED</span><span>Live chat on the Artemis platform · Sample data only</span></footer>
+
+<script>
+const ARTEMIS = {
+  endpoint: 'https://agents.kore.ai',
+  projectId: '019f4247-5fdd-7671-89eb-abf191e317ce',
+  channelId: '01a2978a-f9ed-70bb-9fed-07e160cc4938',
+  publishableKey: 'pk_2ecad164bffe1d035cc25568d8d2c64dd2c6d72b744bdc3f',
+};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const clip = (s, n = 200) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+(() => {
+  const w = $('agent-widget');
+  w.setAttribute('project-id', ARTEMIS.projectId);
+  w.setAttribute('api-key', ARTEMIS.publishableKey);
+  w.setAttribute('endpoint', ARTEMIS.endpoint);
+  w.setAttribute('channel-id', ARTEMIS.channelId);
+  const s = document.createElement('script'); s.src = `${ARTEMIS.endpoint}/api/sdk/embed/script`;
+  s.onerror = () => { $('#src-state').textContent = 'The chat service did not load. Check the network and reload.'; };
+  document.head.appendChild(s);
+})();
+
+/* Use cases: each builds one message. Network operations and insight map to Artemis workflows. */
+const CUST = {
+  omar: { id: 'omar', name: 'Omar', sub: 'Postpaid · AED', msisdn: '+971559876543' },
+  sara: { id: 'sara', name: 'Sara', sub: 'Prepaid · AED', msisdn: '+971501234567' },
+};
+let cust = CUST[localStorage.getItem('tn-cust')] || CUST.omar;
+const me = () => `My number is ${cust.msisdn}.`;
+const GROUPS = [
+  { g: 'Bills and payments', items: [
+    { t: 'Explain my bill', sum: 'Breaks the latest bill into charges and flags anything unusual.', say: () => `${me()} Explain my latest bill.` },
+    { t: 'Why is my bill high', sum: 'Compares this month with last month.', say: () => `${me()} Why is my bill higher this month?` },
+    { t: 'Dispute a charge', sum: 'Logs a dispute after you confirm.', say: () => `${me()} I was charged for a value added service I did not ask for. Help me dispute it.` },
+  ] },
+  { g: 'Network and device', items: [
+    { t: 'Check for an outage', sum: 'Looks up active outages in an area.', f: [['Area', 'area', 'Al Nahda']], say: (v) => `Is there a network outage in ${v.area}?` },
+    { t: 'No internet or signal', sum: 'Guided troubleshooting, then a technician if needed.', say: () => `${me()} My internet is not working.` },
+    { t: 'Device settings', sum: 'Shows APN, VoLTE, VoWiFi and roaming settings.', say: () => `${me()} Show my device settings.` },
+    { t: 'Broadband diagnostics', sum: 'Remote check of the router and speed.', say: () => `${me()} My home wifi is slow. Run a diagnostic.` },
+    { t: 'Call quality', sum: 'Checks signal and VoLTE for dropped calls.', say: () => `${me()} My calls keep dropping.` },
+    { t: 'Book a technician', sum: 'Lists visit slots, then books after you confirm.', say: () => `${me()} I need a technician to visit tomorrow.` },
+  ] },
+  { g: 'Plans, boosters and roaming', items: [
+    { t: 'Recommend a data booster', sum: 'Right-sizes a booster from your usage.', say: () => `${me()} I am running out of data. Recommend a booster.` },
+    { t: 'Change my plan', sum: 'Compares plans for your usage.', say: () => `${me()} I want to change my plan. What are my options?` },
+    { t: 'Roaming pack', sum: 'Suggests a travel pack for a trip.', f: [['Country', 'c', 'United Kingdom']], say: (v) => `${me()} I travel to ${v.c} next week. What roaming pack do you suggest?` },
+  ] },
+  { g: 'Account', items: [
+    { t: 'Balance and usage', sum: 'Shows balance, data, minutes and SMS left.', say: () => `${me()} What is my balance and how much data do I have left?` },
+    { t: 'Recharge', sum: 'Recharges after you confirm the amount.', say: () => `${me()} I want to recharge.` },
+    { t: 'Update my profile', sum: 'Changes email or notification settings.', say: () => `${me()} I want to update my email address.` },
+  ] },
+  { g: 'Network operations', items: [
+    { t: 'Outage triage', eng: 'Short', wf: 'Outage triage', sum: 'Severity, affected subscribers, ETA and the NOC action.', f: [['Area', 'area', 'Al Nahda']], say: (v) => `Triage the network outage in ${v.area}.` },
+    { t: 'Capacity forecast', eng: 'Short', wf: 'Capacity planner', sum: 'Months until a sector reaches 85% load, with a priority.', f: [['Sector', 'sector', 'SEC-4471-A'], ['Peak load %', 'peak', '78'], ['Growth % / month', 'growth', '4']], say: (v) => `Forecast capacity for sector ${v.sector}. Peak utilisation is ${v.peak}% and traffic grows ${v.growth}% a month.` },
+    { t: 'Maintenance window', eng: 'Short', wf: 'Maintenance notice', sum: 'GO or HOLD against active outages, plus the customer notice.', f: [['Area', 'area', 'Al Nahda'], ['Service', 'svc', 'data'], ['Start', 'start', '2026-12-28 01:00'], ['End', 'end', '2026-12-28 04:00'], ['Reason', 'why', 'antenna upgrade']], say: (v) => `Check a maintenance window in ${v.area} for ${v.svc} from ${v.start} to ${v.end} for an ${v.why}.` },
+    { t: 'SLA check', eng: 'Short', wf: 'SLA check', sum: 'Ticket age against the SLA target and who to escalate to.', f: [['Ticket', 'tk', 'INC-20931'], ['Severity', 'sev', 'major'], ['Minutes open', 'min', '200']], say: (v) => `Is ticket ${v.tk} at risk of breaching SLA? Severity ${v.sev}, open for ${v.min} minutes.` },
+    { t: 'Cell site dispatch', eng: 'Long-running', wf: 'Cell dispatch', sum: 'Scores tower KPIs. Major faults wait for NOC approval.', f: [['Tower', 'tw', 'TWR-4471'], ['Packet loss %', 'loss', '3.2'], ['PRB load %', 'prb', '62'], ['Dropped calls %', 'drop', '0.8']], say: (v) => `Tower ${v.tw} shows ${v.loss}% packet loss, ${v.prb}% PRB utilisation and ${v.drop}% dropped calls. Dispatch a crew.` },
+  ] },
+  { g: 'Conversation insight', items: [
+    { t: 'Churn, upsell and cross-sell', eng: 'Short', wf: 'Conversation insight', sum: 'Reads a conversation. Returns churn risk, sentiment, offers and the next best action.',
+      area: ['Conversation', 'conv', 'Customer: My internet keeps dropping again, this is the third time this month. I am fed up. A competitor offered me a cheaper plan and I may switch to another operator. Customer: I also travel to London next month and my kids stream a lot of Netflix.'],
+      f: [['Plan', 'plan', 'postpaid'], ['Months as customer', 'ten', '30']],
+      say: (v) => `Analyse this conversation for churn, upsell and cross-sell. Plan ${v.plan}, ${v.ten} months as a customer. Conversation: ${v.conv}` },
+  ] },
+];
+let pendingWf = null, queuedWf = null;
+(() => {
+  const host = $('#pbs'); let n = 0;
+  const who = el('div', 'who');
+  Object.values(CUST).forEach((c) => { const b = el('button', c.id === cust.id ? 'on' : ''); b.type = 'button'; b.append(el('b', null, c.name), el('span', null, c.sub)); b.onclick = () => { localStorage.setItem('tn-cust', c.id); cust = c; [...who.children].forEach((x) => x.classList.remove('on')); b.classList.add('on'); }; who.append(b); });
+  host.append(el('div', 'grp', 'Sample customer'), who);
+  GROUPS.forEach((G) => {
+    const gh = el('div', 'grp'); gh.append(el('i'), document.createTextNode(G.g)); host.append(gh);
+    G.items.forEach((p) => {
+      n += 1; const d = el('div', 'pb');
+      const h = el('button', 'pb-head'); h.type = 'button';
+      h.append(el('span', 'pb-n', String(n).padStart(2, '0')), el('span', 'pb-t', p.t), el('span', 'eng', p.eng || ''));
+      h.onclick = () => d.classList.toggle('open');
+      const b = el('div', 'pb-body'); b.append(el('p', 'pb-sum', p.sum));
+      const inputs = {};
+      if (p.area) { const lab = el('div', 'pb-sum', p.area[0]); const ta = el('textarea', 'tx'); ta.value = p.area[2]; inputs[p.area[1]] = ta; b.append(lab, ta); }
+      (p.f || []).forEach(([lab, key, def]) => { const r = el('label', 'fld'); r.append(el('span', null, lab)); const inp = el('input'); inp.value = def; inp.type = 'text'; inputs[key] = inp; r.append(inp); b.append(r); });
+      const run = el('button', 'btn solid run', 'Send to chat →'); run.type = 'button';
+      run.onclick = () => { const v = {}; for (const k in inputs) v[k] = inputs[k].value.trim(); queuedWf = p.wf ? p : null; send(p.say(v)); };
+      b.append(run); d.append(h, b); host.append(d);
+    });
+  });
+  host.append(el('p', 'note', 'Sample data. Customers and outages come from the demo database. Sector, ticket and tower figures are typed in.'));
+})();
+
+function send(text) {
+  const sdk = $('agent-widget')?.getSDK?.();
+  if (!sdk) { $('#src-state').textContent = 'The chat is still loading. Try again in a moment.'; return; }
+  try { sdk.chat().send(text); } catch (e) { $('#src-state').textContent = 'Could not send: ' + clip(e?.message ?? e, 120); }
+}
+
+
+/* The SDK has no inline mode. Its shadow root is open, so an adopted style sheet makes it fill the panel. */
+const EMBED_CSS = `
+  :host{position:absolute!important;inset:0!important;z-index:1!important;--primary:#000!important;--primary-hover:#000!important;--primary-foreground:#fff!important;--send-bg:#000!important;--send-hover:#000!important;--send-fg:#fff!important;--header-bg:#fff!important;--header-text:#000!important;--user-bubble:#000!important;--user-bubble-text:#fff!important;--assistant-bubble:#F8F6F1!important;--assistant-bubble-text:#000!important;--font:'Inter Tight',Arial,sans-serif!important}
+  [class*="avatar"],[class*="logo"],.message-avatar,.bot-avatar,.message>img,.message-row>img{display:none!important}
+  .header-title{font-size:0!important}.header-title::after{content:"Telco AI";font-size:15px;font-weight:600}
+  .widget-container{width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:12px!important;box-shadow:none!important;animation:none!important}
+  .panel-launcher,.resize-handle,.minimize-btn,.maximize-btn,.live-sync-notice,.mode-toggle,.header-actions,.attach-btn-wrapper,.attach-btn{display:none!important}
+  .header{border-bottom:1px solid #E8E8E8!important}
+  .messages{padding-left:14px!important;padding-right:14px!important}
+  .message{max-width:86%!important;line-height:1.5!important}.message.user{border:1px solid #000!important}
+  .input-area{margin:8px 20px 18px!important;border-color:#B9B9B9!important}.input-area:focus-within{border-color:#000!important;box-shadow:none!important}
+  table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:6px 0;font-size:12.5px}
+  th{text-align:left;font-weight:600;border-bottom:2px solid #000}th,td{padding:6px 10px 6px 0;border-bottom:1px solid #E8E8E8;vertical-align:top}
+`;
+function embedWidget() {
+  const w = $('agent-widget'); if (!w?.shadowRoot || w.dataset.embedded) return Boolean(w?.dataset.embedded);
+  const sheet = new CSSStyleSheet(); sheet.replaceSync(EMBED_CSS);
+  w.shadowRoot.adoptedStyleSheets = [...w.shadowRoot.adoptedStyleSheets, sheet]; w.dataset.embedded = '1'; w.open?.();
+  w.addEventListener('chat-closed', () => setTimeout(() => w.open?.(), 400));
+  return true;
+}
+
+/* Feed */
+const turns = $('#turns');
+function addTurn(kind, title, text, tag) {
+  $('#feed-empty').hidden = true;
+  const t = el('div', 'turn'); const w = el('div', 'who'); w.append(el('i'), document.createTextNode(title)); t.append(w);
+  if (text) t.append(el('p', null, text));
+  if (tag) t.append(el('span', 'tag', tag));
+  turns.prepend(t);
+}
+$('#clear-feed').onclick = () => { turns.textContent = ''; $('#feed-empty').hidden = false; };
+
+let bound = null, lastAgent = null; const seen = new Set();
+function bind() {
+  const sdk = $('agent-widget')?.getSDK?.();
+  if (!sdk || sdk === bound) return; bound = sdk;
+  const chat = sdk.chat();
+  chat.on('message', (m) => {
+    const text = typeof m.content === 'string' ? m.content : '';
+    if (!text.trim() || seen.has(m.id)) return; seen.add(m.id);
+    if (m.role === 'user') { pendingWf = queuedWf; queuedWf = null; addTurn('u', 'You', clip(text, 180)); }
+    else if (m.role === 'assistant') {
+      const agent = (m.metadata?.agentName || '').replace(/_/g, ' ');
+      if (agent && lastAgent && agent !== lastAgent) addTurn('h', 'Hand-off', `${lastAgent} → ${agent}`);
+      if (agent) lastAgent = agent;
+      const tag = pendingWf ? `Workflow · ${pendingWf.wf} · ${pendingWf.eng}` : (agent || '');
+      addTurn('a', agent || 'Assistant', clip(text, 220), tag); pendingWf = null;
+    }
+  });
+}
+customElements.whenDefined('agent-widget').then(() => { setInterval(() => { embedWidget(); bind(); }, 300); });
+
+$('#new-chat').onclick = () => { localStorage.clear(); sessionStorage.clear(); location.reload(); };
+</script>
+</body>
+</html>

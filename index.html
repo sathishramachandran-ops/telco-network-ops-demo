@@ -1,238 +1,812 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+Slide plan: not a deck. Desktop page, light mode, Create from Scratch.
+Claim: Five IT Ops journeys run for days and wait for a person or a timer.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Telco network operations assistant</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Demo page. Sample data only. -->
+<title>Telco AI · Workflow journeys</title>
 <style>
-@font-face{font-family:'Inter Tight';src:url(assets/InterTight-variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Source Code Pro';src:url(assets/SourceCodePro-variable.woff2) format('woff2');font-weight:200 900;font-display:swap}
-:root{--oat:#F8F6F1;--white:#fff;--black:#000;--green:#5CC83A;--g1:#454545;--g3:#747474;--g5:#B9B9B9;--g6:#E8E8E8;
---sans:'Inter Tight',Arial,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--oat);color:var(--black);font-family:var(--sans);font-size:15px;line-height:1.4;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit}button{cursor:pointer}
-*{scrollbar-width:thin;scrollbar-color:#B9B9B9 transparent}
-header.top{padding:24px 40px 14px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:none}
-.eyebrow{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.eyebrow i{width:9px;height:9px;background:var(--green);display:inline-block}
-h1{margin:8px 0 4px;font-weight:600;font-size:36px;letter-spacing:-.025em;line-height:1.05}
-.lead{margin:0;font-size:16px;color:var(--g1);max-width:80ch}
-.logo{height:32px;width:auto;display:block;background:transparent}
-.layout{flex:1;min-height:0;display:grid;grid-template-columns:360px minmax(440px,1fr) 340px;gap:16px;padding:0 40px 12px}
-@media(max-width:1400px){.layout{grid-template-columns:320px minmax(400px,1fr) 290px;padding:0 24px 8px}header.top,footer.foot{padding-left:24px;padding-right:24px}}
-@media(max-height:860px){.lead{display:none}h1{font-size:28px}}
-.col{display:flex;flex-direction:column;min-height:0}
-.col-head{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 2px 8px}
-.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--g3)}
-.col-body{flex:1;min-height:0;overflow-y:auto}
-.surface{background:var(--white);border:1px solid var(--g6);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.btn{font-family:var(--mono);font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--g5);border-radius:999px;padding:6px 12px;background:var(--white);color:var(--black)}
-.btn:hover{border-color:var(--black)}.btn.solid{background:var(--black);color:var(--white);border-color:var(--black)}
-.col-head .btn{margin-left:auto}
-/* playbooks */
-.pb{border-top:1px solid var(--g6);padding:12px 2px 12px}
-.pb:last-of-type{border-bottom:1px solid var(--g6)}
-.pb-head{all:unset;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:baseline;cursor:pointer;width:100%}
-.pb-n{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--g3)}
-.pb-t{font-size:15px;font-weight:600}
-.pb.open .pb-t{box-shadow:inset 0 -2px 0 var(--black);display:inline}
-.eng{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3)}
-.pb-body{display:none;padding:8px 0 0 38px}
-.pb.open .pb-body{display:block}
-.pb-sum{margin:0 0 10px;font-size:13px;color:var(--g1)}
-.fld{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;margin:0 0 6px}
-.fld span{font-size:12.5px;color:var(--g1)}
-.fld input,.fld select{width:100%;border:1px solid var(--g6);border-radius:8px;padding:6px 8px;font-size:13px;background:var(--white);color:var(--black)}
-.fld input:focus,.fld select:focus{outline:none;border-color:var(--black)}
-.run{margin-top:6px}
-.out{margin:8px 0 0;font-size:12px;color:var(--g1)}
-.out b{color:var(--black);font-weight:600}
-.note{font-size:11.5px;color:var(--g3);margin:10px 2px 0}
-/* chat */
-.widget-host{position:relative;flex:1;min-height:0}
-.widget-host agent-widget{position:absolute;inset:0}
-.mid-foot{flex:none;border-top:1px solid var(--g6);padding:7px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3)}
-/* feed */
-.turn{border-top:1px solid var(--g6);padding:10px 2px}
-.turn .who{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--g3);display:flex;gap:8px;align-items:center}
-.turn .who i{width:7px;height:7px;background:var(--green);display:inline-block}
-.turn p{margin:4px 0 0;font-size:13px;color:var(--g1)}
-.turn .tag{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--g5);border-radius:999px;padding:2px 8px;color:var(--black)}
-.empty{font-size:13px;color:var(--g3);padding:10px 2px}
-.src-state{flex:none;font-size:11.5px;color:var(--g3);padding:8px 2px 0}
-footer.foot{flex:none;display:flex;justify-content:space-between;padding:6px 40px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8B8B8B}
+@font-face { font-family: 'Inter Tight'; src: url(assets/InterTight-variable.woff2) format('woff2'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Source Code Pro'; src: url(assets/SourceCodePro-variable.woff2) format('woff2'); font-weight: 200 900; font-style: normal; }
+:root {
+  --charcoal: #191919; --black: #000000; --oat: #F8F6F1; --white: #FFFFFF; --green: #5CC83A;
+  --g1: #454545; --g2: #5D5D5D; --g3: #747474; --g4: #8B8B8B; --g5: #B9B9B9; --g6: #D1D1D1; --g7: #E8E8E8;
+  --tint: rgba(92, 200, 58, .14);
+  --sans: 'Inter Tight', system-ui, sans-serif; --mono: 'Source Code Pro', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--oat); color: var(--black); font-family: var(--sans); font-size: 15px; line-height: 1.4; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+
+/* Header */
+header.top { padding: 28px 40px 18px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; flex: none; }
+.eyebrow { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--black); display: flex; align-items: center; gap: 8px; }
+.eyebrow i { width: 9px; height: 9px; background: var(--green); display: inline-block; }
+.eyebrow { flex-wrap: wrap; }
+.nav { display: inline-flex; gap: 6px; margin-left: 18px; }
+.nav a { font-family: var(--mono); font-weight: 600; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--black); text-decoration: none; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--g5); background: var(--white); }
+.nav a.on { background: var(--black); color: var(--white); border-color: var(--black); }
+h1 { margin: 10px 0 6px; font-weight: 600; font-size: 40px; letter-spacing: -.025em; line-height: 1.05; }
+.lead { margin: 0; font-size: 17px; color: var(--g1); max-width: 78ch; }
+.logo { height: 34px; width: auto; display: block; background: transparent; }
+
+/* Layout */
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(480px, 1fr) 380px; gap: 16px; padding: 0 40px 12px; }
+.surface { background: var(--white); border: 1px solid var(--g7); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.col { display: flex; flex-direction: column; min-height: 0; }
+.label { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--g3); }
+.col-head { padding: 4px 2px 10px; flex: none; }
+.col-body { flex: 1; min-height: 0; overflow-y: auto; }
+
+/* Left: workflow list, hairline rows */
+.wf { border-top: 1px solid var(--g6); padding: 14px 2px; cursor: pointer; }
+.wf:last-child { border-bottom: 1px solid var(--g6); }
+.wf-top { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: baseline; }
+.wf-n { font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--g3); }
+.wf.sel .wf-n { color: var(--black); }
+.wf h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.wf .who { font-size: 12.5px; color: var(--g3); margin-top: 1px; }
+.wf .more { display: none; padding: 10px 0 0 40px; }
+.wf.sel .more { display: block; }
+.wf.sel h3 { box-shadow: inset 0 -2px 0 var(--green); display: inline; }
+.wf p { margin: 0 0 8px; font-size: 13.5px; color: var(--g1); }
+.wf ul { margin: 0 0 12px; padding-left: 16px; font-size: 12.5px; color: var(--g2); }
+.wf li { margin-bottom: 3px; }
+.wf .input { font-family: var(--mono); font-size: 11.5px; color: var(--g2); background: var(--oat); border-radius: 8px; padding: 8px 10px; margin: 0 0 12px; line-height: 1.5; }
+.wf .runline { font-family: var(--mono); font-size: 11.5px; color: var(--g3); margin-top: 8px; min-height: 16px; }
+.btn { font-family: var(--mono); font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--black); border-radius: 999px; padding: 9px 16px; background: var(--black); color: var(--white); }
+.btn:hover { background: var(--charcoal); }
+.btn.ghost { background: var(--white); color: var(--black); border-color: var(--g5); }
+.btn.ghost:hover { border-color: var(--black); }
+.btn:disabled { background: var(--g6); border-color: var(--g6); color: var(--g3); cursor: default; }
+.btn.small { padding: 6px 12px; font-size: 11.5px; }
+
+/* Middle: graph */
+.graph-head { padding: 16px 20px 10px; border-bottom: 1px solid var(--g7); flex: none; }
+.gh-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.graph-head h2 { margin: 0; font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em; }
+.state { flex: none; font-family: var(--mono); font-weight: 600; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--g7); color: var(--g1); }
+.state.running { background: var(--tint); color: var(--black); }
+.state.waiting { background: var(--charcoal); color: var(--white); }
+.state.completed { background: var(--green); color: var(--black); }
+.gh-row .btn { margin-left: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--g3); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1.5px solid var(--g5); background: var(--white); }
+.legend .l-done::before { background: var(--green); border-color: var(--green); }
+.legend .l-run::before { border-color: var(--green); box-shadow: 0 0 0 2px rgba(92,200,58,.3); }
+.legend .l-wait::before { background: var(--charcoal); border-color: var(--charcoal); }
+.legend .tg { padding: 1px 7px; border-radius: 999px; font-weight: 600; letter-spacing: .03em; }
+.legend .tg::before { display: none; }
+.tg.rm { background: var(--black); color: var(--white); }
+.tg.comp { background: var(--white); color: var(--black); border: 1px solid var(--black); }
+.tg.sys { background: var(--g7); color: var(--g1); }
+.tg.ch { background: var(--white); color: var(--g2); border: 1px solid var(--g6); }
+.outcome { margin: 10px 20px 0; padding: 8px 12px; border-left: 3px solid var(--green); background: var(--oat); font-size: 14px; display: none; flex: none; }
+.graph-area { position: relative; flex: 1; min-height: 0; display: flex; }
+.graph-wrap { flex: 1; min-height: 0; overflow: auto; padding: 10px 14px 20px; }
+svg.graph { display: block; margin: 0 auto; max-width: 100%; height: auto; font-family: var(--sans); }
+.edge { fill: none; stroke: var(--g6); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linejoin: round; transition: stroke .3s; }
+.edge.taken { stroke: var(--green); stroke-dasharray: none; stroke-width: 2.4; }
+.edge.child { stroke: var(--g5); }
+.elabel { font-size: 10.5px; fill: var(--g3); }
+.elabel.taken { fill: var(--black); font-weight: 600; }
+.elabel-bg { fill: var(--white); }
+.node rect.box { fill: var(--white); stroke: var(--g6); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.node .nl { font-size: 13.5px; font-weight: 600; fill: var(--g4); }
+.node .ns { font-size: 11px; fill: var(--g5); font-family: var(--mono); }
+.node.completed rect.box { fill: #EEF9EA; stroke: var(--green); }
+.node.completed .nl { fill: var(--black); } .node.completed .ns { fill: var(--g2); }
+.node.running rect.box { stroke: var(--green); stroke-width: 2.5; animation: glow 1s infinite alternate; }
+.node.running .nl { fill: var(--black); } .node.running .ns { fill: var(--g2); }
+.node.waiting rect.box { fill: var(--g7); stroke: var(--charcoal); stroke-width: 2.5; animation: glowd 1.2s infinite alternate; }
+.node.waiting .nl { fill: var(--black); } .node.waiting .ns { fill: var(--g1); }
+.node.skipped rect.box { stroke: #EFEFEF; } .node.skipped .nl, .node.skipped .ns { fill: #CFCFCF; }
+.node.child rect.box { stroke-dasharray: 5 4; }
+@keyframes glow { from { filter: drop-shadow(0 0 0 rgba(92,200,58,0)); } to { filter: drop-shadow(0 0 6px rgba(92,200,58,.8)); } }
+@keyframes glowd { from { filter: none; } to { filter: drop-shadow(0 0 5px rgba(25,25,25,.45)); } }
+.pill rect { stroke-width: 1; } .pill text { font-size: 9.5px; font-weight: 600; font-family: var(--mono); letter-spacing: .03em; text-transform: uppercase; }
+.pill.rm rect { fill: var(--black); stroke: var(--black); } .pill.rm text { fill: var(--white); }
+.pill.comp rect { fill: var(--white); stroke: var(--black); } .pill.comp text { fill: var(--black); }
+.pill.sys rect { fill: var(--g7); stroke: var(--g6); } .pill.sys text { fill: var(--g1); }
+.pill.ch rect { fill: var(--white); stroke: var(--g6); } .pill.ch text { fill: var(--g2); }
+.node.skipped .pill { opacity: .4; }
+.graph-foot { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; color: var(--g3); padding: 9px 20px; border-top: 1px solid var(--g7); flex: none; }
+
+/* Right: inbox */
+.task { border: 1px solid var(--black); border-radius: 12px; background: var(--white); padding: 14px; margin-bottom: 12px; }
+.task.timer { border-color: var(--g5); }
+.task.done { border-color: var(--g6); background: var(--oat); }
+.who { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.who .tg { font-family: var(--mono); font-weight: 600; font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.who .stamp { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--g3); }
+.task h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.task p { margin: 0 0 10px; font-size: 13px; color: var(--g1); }
+table.checks { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 12px; }
+table.checks th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--g3); padding: 0 6px 5px 0; border-bottom: 2px solid var(--green); }
+table.checks td { padding: 5px 6px 5px 0; border-bottom: 1px solid var(--g7); vertical-align: top; color: var(--g1); }
+table.checks td.r { font-family: var(--mono); font-weight: 600; text-transform: uppercase; font-size: 11px; color: var(--black); white-space: nowrap; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--g3); margin-bottom: 4px; }
+.field select, .field textarea { width: 100%; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--g6); border-radius: 8px; background: var(--white); color: var(--black); }
+.field textarea { min-height: 54px; resize: vertical; }
+.field select:focus, .field textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(92,200,58,.18); }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.err { font-size: 12px; color: var(--black); font-weight: 600; margin-top: 8px; }
+dl.answer { margin: 4px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; }
+dl.answer dt { color: var(--g3); } dl.answer dd { margin: 0; }
+.summary { border: 2px solid var(--green); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--white); }
+.summary h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.empty { color: var(--g3); font-size: 13px; padding: 6px 2px 14px; }
+.section { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--g3); margin: 16px 2px 8px; }
+.check-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.check-list li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 6px 2px; border-top: 1px solid var(--g7); font-size: 12.5px; }
+.check-list li:last-child { border-bottom: 1px solid var(--g7); }
+.check-list .s { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--g3); }
+.check-list .s.received { color: var(--black); font-weight: 600; }
+.check-list .s.complete { color: var(--black); font-weight: 600; box-shadow: inset 0 -2px 0 var(--green); }
+.log { font-size: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+.log li { padding: 5px 2px; border-top: 1px solid var(--g7); display: grid; grid-template-columns: 84px 1fr; gap: 8px; color: var(--g1); }
+.log time { font-family: var(--mono); font-size: 11px; color: var(--g3); }
+.log b { font-family: var(--mono); font-weight: 600; font-size: 11.5px; color: var(--black); }
+
+.ai-line { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 10px; border-left: 3px solid var(--green); background: var(--oat); font-size: 13px; }
+.ai-tag { font-family: var(--mono); font-weight: 600; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; background: var(--green); color: var(--black); padding: 2px 8px; border-radius: 999px; }
+.ai-conf { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--g3); text-transform: uppercase; letter-spacing: .04em; }
+.backdrop { position: fixed; inset: 0; background: rgba(25,25,25,.35); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(780px, 94vw); background: var(--white); border-left: 1px solid var(--g6); z-index: 21; display: flex; flex-direction: column; }
+.drawer[hidden], .backdrop[hidden] { display: none; }
+.d-head { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 22px 28px 14px; border-bottom: 1px solid var(--g7); flex: none; align-items: start; }
+.d-head h2 { margin: 2px 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+.d-msg { margin: 0; font-size: 14px; color: var(--g1); max-width: 62ch; }
+.d-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 28px 8px; }
+.d-decide { border-top: 2px solid var(--black); margin-top: 20px; padding: 4px 0 28px; }
+.d-decide .lbl { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--g3); margin-bottom: 6px; }
+.ai-box { border: 1px solid var(--g6); border-top: 3px solid var(--green); border-radius: 10px; padding: 16px 18px; margin: 14px 0 6px; background: var(--white); }
+.ai-box.none { border-top-color: var(--g6); color: var(--g2); font-size: 13.5px; }
+.ai-top { display: flex; align-items: center; margin-bottom: 8px; }
+.ai-dec { font-size: 22px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 2px; }
+.ai-head { margin: 0 0 12px; font-size: 14.5px; color: var(--g1); }
+.ai-box .label { margin: 10px 0 4px; }
+.ai-box ul { margin: 0 0 4px; padding-left: 18px; font-size: 13.5px; color: var(--g1); }
+.ai-box li { margin-bottom: 4px; }
+.ai-note { margin: 10px 0 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--g4); }
+dl.facts { margin: 0; display: grid; grid-template-columns: 170px 1fr; font-size: 13.5px; }
+dl.facts dt, dl.facts dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--g7); }
+dl.facts dt { color: var(--g3); font-family: var(--mono); font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; padding-top: 9px; }
+.d-body table.checks td { font-size: 13px; }
+.log.wide li { grid-template-columns: 84px 1fr; font-size: 13px; }
+.seg { margin-right: 6px; }
+.seg.on { background: var(--black); color: var(--white); border-color: var(--black); }
+.override { margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--black); background: var(--g7); font-size: 13px; font-weight: 600; }
+.hint { font-size: 12px; color: var(--g3); margin-top: 4px; }
+.d-decide .choices { margin-bottom: 12px; }
+.d-decide .field .btn { margin-top: 8px; }
+.d-decide > .btn { margin-top: 4px; }
+
+footer.foot { flex: none; padding: 6px 40px 14px; display: flex; justify-content: space-between; gap: 20px; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--g4); }
+@media (max-width: 1250px) { body { height: auto; } .layout { grid-template-columns: 1fr; } .graph-area { max-height: 720px; } header.top { padding: 20px; } .layout, footer.foot { padding-left: 20px; padding-right: 20px; } }
 </style>
 </head>
 <body>
 <header class="top">
   <div>
-    <div class="eyebrow">[ Network operations ] <i></i></div>
-    <h1>Run network workflows from one chat</h1>
-    <p class="lead">Triage outages, forecast sector capacity, check maintenance windows and SLAs, and send a crew to a cell site. Each request runs a workflow in the Telco AI app.</p>
+    <div class="eyebrow">[ 01 · Telco AI workflows ] <i></i>
+      <span class="nav"><a class="on" href="./">Workflow journeys</a><a href="chat.html">Assistant chat</a></span></div>
+    <h1>Eight Telco workflows, from a quick check to a multi-day journey</h1>
+    <p class="lead">Network management, conversation insight, and churn retention. Start one, answer as the approver, and watch the diagram advance.</p>
   </div>
-  <img class="logo" src="assets/koreai-logo.png" alt="Kore.ai">
+  <img class="logo" alt="Kore.ai" src="assets/koreai-logo.png">
 </header>
 
 <div class="layout">
   <section class="col" aria-label="Workflows">
     <div class="col-head label">Workflows</div>
-    <div class="col-body" id="pbs"></div>
+    <div class="col-body" id="cards"></div>
   </section>
 
-  <section class="col" aria-label="Chat">
-    <div class="col-head label">Conversation <button class="btn" id="new-chat" type="button">New conversation</button></div>
-    <div class="surface" style="flex:1">
-      <div class="widget-host">
-        <agent-widget client-session-identifier="true" chat-enabled="true" voice-enabled="false" mode="chat" position="bottom-right"
-          theme='{"assistantName":"Network Ops","launcherWelcomeMessage":"Network operations assistant.","primaryColor":"#000000","primaryHoverColor":"#000000","primaryForegroundColor":"#ffffff","headerBackgroundColor":"#ffffff","headerTextColor":"#000000","userBubbleColor":"#000000","userBubbleTextColor":"#ffffff","assistantBubbleColor":"#F8F6F1","assistantBubbleTextColor":"#000000","fontFamily":"Inter Tight, Arial, sans-serif","launcherBackgroundColor":"#000000"}'
-          show-branding="false" placeholder="Ask about an outage, capacity, maintenance, an SLA or a tower"></agent-widget>
-      </div>
-      <div class="mid-foot">Telco AI app · dev · web channel</div>
+  <section class="surface" aria-label="Workflow progress">
+    <div class="graph-head">
+      <div class="gh-row"><h2 id="g-title"></h2><span class="state" id="g-state">Not started</span><button class="btn ghost small" id="reset" type="button">Reset</button></div>
+      <div class="legend"><span class="l-done">Done</span><span class="l-run">Running</span><span class="l-wait">Waiting for a person</span><span>Not needed on this path</span></div>
+      <div class="legend"><span class="tg rm">Requester or owner</span><span class="tg comp">NOC, field, or retention</span><span class="tg sys">System</span><span class="tg ch">Second tag: where they answer</span></div>
     </div>
+    <div class="outcome" id="g-outcome"></div>
+    <div class="graph-area"><div class="graph-wrap"><svg class="graph" id="graph" role="img" aria-label="Workflow diagram"></svg></div></div>
+    <div class="graph-foot" id="g-foot"></div>
   </section>
 
-  <section class="col" aria-label="Behind the chat">
-    <div class="col-head label">Behind the chat <button class="btn" id="clear-feed" type="button">Clear</button></div>
-    <div class="col-body"><div id="turns"></div><div class="empty" id="feed-empty">Each turn appears here with the specialist that answered.</div></div>
-    <div class="src-state" id="src-state">Events reported by the web channel. Workflow steps run on the platform.</div>
+  <section class="col" aria-label="Inbox">
+    <div class="col-head label">Inbox and run log</div>
+    <div class="col-body" id="side"></div>
   </section>
 </div>
 
-<footer class="foot"><span>© 2026 KORE.AI · ALL RIGHTS RESERVED</span><span>Live chat on the Artemis platform · Sample data only</span></footer>
+<footer class="foot">
+  <span>Simulated run on sample data. The workflows are live in the Telco AI app.</span>
+  <span>© 2026 KORE.AI · ALL RIGHTS RESERVED</span>
+</footer>
+
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Review and decide"></aside>
 
 <script>
-const ARTEMIS = {
-  endpoint: 'https://agents.kore.ai',
-  projectId: '019f4247-5fdd-7671-89eb-abf191e317ce',
-  channelId: '01a2978a-f9ed-70bb-9fed-07e160cc4938',
-  publishableKey: 'pk_2ecad164bffe1d035cc25568d8d2c64dd2c6d72b744bdc3f',
-};
 const $ = (s, r = document) => r.querySelector(s);
-const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
-const clip = (s, n = 200) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+const clock = (d = new Date()) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const money = (n) => Number(n).toLocaleString('en-US');
 
-(() => {
-  const w = $('agent-widget');
-  w.setAttribute('project-id', ARTEMIS.projectId);
-  w.setAttribute('api-key', ARTEMIS.publishableKey);
-  w.setAttribute('endpoint', ARTEMIS.endpoint);
-  w.setAttribute('channel-id', ARTEMIS.channelId);
-  const s = document.createElement('script'); s.src = `${ARTEMIS.endpoint}/api/sdk/embed/script`;
-  s.onerror = () => { $('#src-state').textContent = 'The chat service did not load. Check the network and reload.'; };
-  document.head.appendChild(s);
-})();
+/* ---------- Sample data for the runs. Sample values for the demo. The outage row mirrors the demo database. */
+const CAPTURE = {
+  incident: { area: 'Al Nahda, Dubai', service: 'data', severity: 'major', subs: 11000, tower: 'TWR-4471' },
+  cell: { tower: 'TWR-4471', loss: 3.2, prb: 62, drop: 0.8 },
+  cust: { name: 'Omar', msisdn: '+971559876543', risk: 'high', score: 100, offer: 'Roaming pack for the trip' },
+  convo: 'Customer: My internet keeps dropping again, this is the third time this month. I am fed up. A competitor offered me a cheaper plan and I may switch to another operator. Customer: I also travel to London next month and my kids stream a lot of Netflix.',
+  outage: { area: 'Al Nahda, Dubai', tower: 'TWR-4471', service: 'data', status: 'resolving', eta: '2026-09-05 11:14 UTC' },
+  sector: { id: 'SEC-4471-A', peak: 78, growth: 4 },
+  maint: { area: 'Al Nahda', service: 'data', start: '2026-12-28 01:00', end: '2026-12-28 04:00', reason: 'antenna upgrade' },
+  sla: { ticket: 'INC-20931', severity: 'major', minutes: 200 },
+};
 
-/* Playbooks: each builds one sentence that the Network Ops agent maps to a workflow. */
-const PLAYBOOKS = [
-  { t: 'Outage triage', eng: 'Short', wf: 'Outage triage',
-    sum: 'Reads the live outage table. Returns severity, affected subscribers, ETA and the NOC action.',
-    f: [['Area', 'area', 'Al Nahda']],
-    say: (v) => `Triage the network outage in ${v.area}.` },
-  { t: 'Capacity forecast', eng: 'Short', wf: 'Capacity planner',
-    sum: 'Forecasts months until a sector reaches 85% load and sets a priority.',
-    f: [['Sector', 'sector', 'SEC-4471-A'], ['Peak load %', 'peak', '78'], ['Growth % / month', 'growth', '4']],
-    say: (v) => `Forecast capacity for sector ${v.sector}. Peak utilisation is ${v.peak}% and traffic grows ${v.growth}% a month.` },
-  { t: 'Maintenance window', eng: 'Short', wf: 'Maintenance notice',
-    sum: 'Checks the window against active outages. Returns GO or HOLD and drafts the customer notice.',
-    f: [['Area', 'area', 'Al Nahda'], ['Service', 'svc', 'data'], ['Start', 'start', '2026-12-28 01:00'], ['End', 'end', '2026-12-28 04:00'], ['Reason', 'why', 'antenna upgrade']],
-    say: (v) => `Check a maintenance window in ${v.area} for ${v.svc} from ${v.start} to ${v.end} for an ${v.why}.` },
-  { t: 'SLA check', eng: 'Short', wf: 'SLA check',
-    sum: 'Compares ticket age with the SLA target and names who to escalate to.',
-    f: [['Ticket', 'tk', 'INC-20931'], ['Severity', 'sev', 'major'], ['Minutes open', 'min', '200']],
-    say: (v) => `Is ticket ${v.tk} at risk of breaching SLA? Severity ${v.sev}, open for ${v.min} minutes.` },
-  { t: 'Cell site dispatch', eng: 'Long-running', wf: 'Cell dispatch',
-    sum: 'Scores tower KPIs. Major faults wait for NOC approval, then a work order is created.',
-    f: [['Tower', 'tw', 'TWR-4471'], ['Packet loss %', 'loss', '3.2'], ['PRB load %', 'prb', '62'], ['Dropped calls %', 'drop', '0.8']],
-    say: (v) => `Tower ${v.tw} shows ${v.loss}% packet loss, ${v.prb}% PRB utilisation and ${v.drop}% dropped calls. Dispatch a crew.` },
-];
-let pendingWf = null, queuedWf = null;
-(() => {
-  const host = $('#pbs');
-  PLAYBOOKS.forEach((p, i) => {
-    const d = el('div', 'pb' + (i === 0 ? ' open' : ''));
-    const h = el('button', 'pb-head'); h.type = 'button';
-    h.append(el('span', 'pb-n', String(i + 1).padStart(2, '0')), el('span', 'pb-t', p.t), el('span', 'eng', p.eng));
-    h.onclick = () => d.classList.toggle('open');
-    const b = el('div', 'pb-body'); b.append(el('p', 'pb-sum', p.sum));
-    const inputs = {};
-    p.f.forEach(([lab, key, def]) => {
-      const r = el('label', 'fld'); r.append(el('span', null, lab));
-      const inp = el('input'); inp.value = def; inp.type = 'text'; inputs[key] = inp; r.append(inp); b.append(r);
-    });
-    const run = el('button', 'btn solid run', 'Run in chat →'); run.type = 'button';
-    run.onclick = () => {
-      const v = {}; for (const k in inputs) v[k] = inputs[k].value.trim();
-      queuedWf = p; send(p.say(v));
-    };
-    b.append(run); d.append(h, b); host.append(d);
-  });
-  host.append(el('p', 'note', 'Sample data. Outage data comes from the demo database. Sector, ticket and tower figures are typed in.'));
-})();
+/* ---------- Workflow definitions: same nodes and edges as the Artemis workflows (v1.0.0).
+   row and lane place each node; the diagram runs top to bottom. */
+const A = (kind, role, ch) => [kind, role, ch];
+const P = (role, ch = 'Inbox') => A('rm', role, ch);
+const T = (role) => A('comp', role, 'Inbox');
+const SY = () => A('sys', 'System', '');
+const WF = {
+  incident: {
+    n: 1, engine: 'durable', artemis: 'NW_Incident_Response', title: 'Incident response', who: 'Starts when the NOC raises a network incident',
+    summary: 'Opens the incident, gets the duty manager to approve a bridge for P1 and P2, tells customers, waits for the field engineer, and closes with a review date.',
+    branches: ['P3 incidents skip the duty manager.', 'The duty manager can downgrade to P3.', 'The engineer can escalate to the vendor.'],
+    input: ['area         Al Nahda, Dubai', 'service      data', 'severity     major', 'subscribers  11000'],
+    nodes: [
+      { id: 'start', label: 'Incident raised', sub: 'NOC request', type: 'start', row: 0, lane: 0, actor: P('NOC analyst', 'Chat') },
+      { id: 'open', label: 'Open the incident', sub: 'Function: Open_Incident', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'gate', label: 'P1 or P2?', sub: 'Decision', type: 'decision', row: 2, lane: 0 },
+      { id: 'mgr', label: 'Duty manager approves', sub: 'Open bridge or downgrade', type: 'person', row: 3, lane: 1, actor: T('Duty manager') },
+      { id: 'notify', label: 'Notify customers', sub: 'Function: Notify_Customers', type: 'tool', row: 4, lane: 0, actor: SY() },
+      { id: 'eng', label: 'Field engineer restores', sub: 'Restored or escalate', type: 'person', row: 5, lane: 0, actor: T('Field engineer') },
+      { id: 'close', label: 'Close the incident', sub: 'Function: Close_Incident', type: 'tool', row: 6, lane: 0, actor: SY() },
+      { id: 'end_esc', label: 'Escalated to vendor', sub: 'End', type: 'end', row: 6, lane: 1 },
+      { id: 'end_ok', label: 'Restored', sub: 'End', type: 'end', row: 7, lane: 0 },
+    ],
+    edges: [
+      ['start', 'open'], ['open', 'gate'], ['gate', 'mgr', 'major', 'P1 or P2'], ['gate', 'notify', 'else', ''],
+      ['mgr', 'notify', 'Approve_Bridge', ''], ['mgr', 'notify', 'Downgrade', 'Downgrade'],
+      ['notify', 'eng'], ['eng', 'close', 'Restored', 'Restored'], ['eng', 'end_esc', 'Escalate', 'Escalate'], ['close', 'end_ok'],
+    ],
+  },
+  dispatch: {
+    n: 2, engine: 'durable', artemis: 'NW_Cell_Dispatch', title: 'Cell site dispatch', who: 'Starts when a tower KPI alarm fires',
+    summary: 'Scores the tower KPIs. Major and critical faults go to the NOC for approval. An approved dispatch gets a work order.',
+    branches: ['Healthy towers end with a monitor note.', 'The NOC can reject the dispatch.', 'Packet loss with normal load points to the transmission crew.'],
+    input: ['tower_id         TWR-4471', 'packet_loss_pct  3.2', 'prb_util_pct     62', 'drop_call_pct    0.8'],
+    nodes: [
+      { id: 'start', label: 'KPI alarm', sub: 'Tower monitoring', type: 'start', row: 0, lane: 0, actor: SY() },
+      { id: 'kpi', label: 'Score the KPIs', sub: 'Function: Evaluate_KPIs', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'gate', label: 'Major or critical?', sub: 'Decision', type: 'decision', row: 2, lane: 0 },
+      { id: 'noc', label: 'NOC approves dispatch', sub: 'Approve or reject', type: 'person', row: 3, lane: 0, actor: T('NOC') },
+      { id: 'end_mon', label: 'Monitor only', sub: 'End', type: 'end', row: 3, lane: 1 },
+      { id: 'wo', label: 'Create the work order', sub: 'Function: Create_Work_Order', type: 'tool', row: 4, lane: 0, actor: SY() },
+      { id: 'end_rej', label: 'Rejected', sub: 'End', type: 'end', row: 4, lane: 1 },
+      { id: 'end_ok', label: 'Dispatched', sub: 'End', type: 'end', row: 5, lane: 0 },
+    ],
+    edges: [
+      ['start', 'kpi'], ['kpi', 'gate'], ['gate', 'noc', 'dispatch', 'Major or critical'], ['gate', 'end_mon', 'else', 'Normal or minor'],
+      ['noc', 'wo', 'Approve_Dispatch', 'Approved'], ['noc', 'end_rej', 'Reject_Dispatch', 'Rejected'], ['wo', 'end_ok'],
+    ],
+  },
+  retention: {
+    n: 3, engine: 'durable', artemis: 'Churn_Retention_Journey', title: 'Churn retention', who: 'Starts from a conversation insight',
+    summary: 'High churn risk goes to a retention specialist for an offer, then a follow-up call. Lower risk queues the cross-sell offer for the next contact.',
+    branches: ['Lower risk skips the specialist.', 'The specialist can choose no offer.', 'The customer can decline the offer.'],
+    input: ['customer     Omar', 'msisdn       +971559876543', 'churn_risk   high', 'churn_score  100', 'top_offer    Roaming pack for the trip'],
+    nodes: [
+      { id: 'start', label: 'Insight received', sub: 'From conversation insight', type: 'start', row: 0, lane: 0, actor: SY() },
+      { id: 'flag', label: 'Flag the customer', sub: 'Function: Flag_Customer', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'gate', label: 'High churn risk?', sub: 'Decision', type: 'decision', row: 2, lane: 0 },
+      { id: 'spec', label: 'Specialist picks an offer', sub: 'Credit, discount or none', type: 'person', row: 3, lane: 0, actor: T('Retention specialist') },
+      { id: 'queue', label: 'Queue the offer', sub: 'Function: Queue_Offer', type: 'tool', row: 3, lane: 2, actor: SY() },
+      { id: 'send', label: 'Send the offer', sub: 'Function: Send_Offer', type: 'tool', row: 4, lane: 0, actor: SY() },
+      { id: 'end_none', label: 'No offer made', sub: 'End', type: 'end', row: 4, lane: 1 },
+      { id: 'end_q', label: 'Offer queued', sub: 'End', type: 'end', row: 4, lane: 2 },
+      { id: 'follow', label: 'Agent follows up', sub: 'Accepted or declined', type: 'person', row: 5, lane: 0, actor: T('Retention agent') },
+      { id: 'end_ret', label: 'Retained', sub: 'End', type: 'end', row: 6, lane: 0 },
+      { id: 'end_lost', label: 'Still at risk', sub: 'End', type: 'end', row: 6, lane: 1 },
+    ],
+    edges: [
+      ['start', 'flag'], ['flag', 'gate'], ['gate', 'spec', 'high', 'High'], ['gate', 'queue', 'else', 'Medium or low'],
+      ['spec', 'send', 'Bill_Credit', 'Offer'], ['spec', 'send', 'Plan_Discount', ''], ['spec', 'end_none', 'No_Offer', 'No offer'],
+      ['send', 'follow'], ['follow', 'end_ret', 'Accepted', 'Accepted'], ['follow', 'end_lost', 'Declined', 'Declined'], ['queue', 'end_q'],
+    ],
+  },
+  insight: {
+    n: 4, engine: 'inline', artemis: 'Conversation_Insight', title: 'Conversation insight', who: 'Runs when a conversation ends',
+    summary: 'Reads the conversation. Returns churn risk, sentiment, upsell and cross-sell offers, and the next best action.',
+    branches: ['High churn risk means retain first, no product pitch.', 'Travel, family, home wifi and streaming map to cross-sell offers.'],
+    input: ['transcript    Customer: My internet keeps dropping again...', 'plan          postpaid', 'tenure        30 months'],
+    nodes: [
+      { id: 'start', label: 'Conversation ends', sub: 'Chat or call', type: 'start', row: 0, lane: 0, actor: SY() },
+      { id: 'an', label: 'Analyse the conversation', sub: 'Function: Analyse_Conversation', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'Insight ready', sub: 'End', type: 'end', row: 2, lane: 0 },
+    ],
+    edges: [['start', 'an'], ['an', 'end_ok']],
+  },
+  outage: {
+    n: 5, engine: 'inline', artemis: 'NW_Outage_Triage', title: 'Outage triage', who: 'Runs when the NOC asks about an area',
+    summary: 'Reads the live outage table, rates the severity, estimates affected subscribers and names the NOC action.',
+    branches: ['No active outage ends with no action.'],
+    input: ['area         Al Nahda'],
+    nodes: [
+      { id: 'start', label: 'Area to check', sub: 'NOC request', type: 'start', row: 0, lane: 0, actor: P('NOC analyst', 'Chat') },
+      { id: 'check', label: 'Check active outages', sub: 'Tool: tc_outage_check', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'assess', label: 'Assess the impact', sub: 'Function: Assess_Impact', type: 'tool', row: 2, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'Triage ready', sub: 'End', type: 'end', row: 3, lane: 0 },
+    ],
+    edges: [['start', 'check'], ['check', 'assess'], ['assess', 'end_ok']],
+  },
+  capacity: {
+    n: 6, engine: 'inline', artemis: 'NW_Capacity_Planner', title: 'Capacity forecast', who: 'Runs when planning asks about a sector',
+    summary: 'Forecasts the months until a sector reaches 85% load and sets a priority and a timeline.',
+    branches: ['At 95% or more the action is immediate.'],
+    input: ['sector_id              SEC-4471-A', 'peak_util_pct          78', 'growth_pct_per_month  4'],
+    nodes: [
+      { id: 'start', label: 'Sector to check', sub: 'Planning request', type: 'start', row: 0, lane: 0, actor: P('Planner', 'Chat') },
+      { id: 'plan', label: 'Forecast the capacity', sub: 'Function: Forecast_Capacity', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'Forecast ready', sub: 'End', type: 'end', row: 2, lane: 0 },
+    ],
+    edges: [['start', 'plan'], ['plan', 'end_ok']],
+  },
+  maintenance: {
+    n: 7, engine: 'inline', artemis: 'NW_Maintenance_Notice', title: 'Maintenance window', who: 'Runs when work is planned',
+    summary: 'Checks the window against active outages. Returns GO or HOLD and drafts the customer notice.',
+    branches: ['An active outage in the area means HOLD.'],
+    input: ['area          Al Nahda', 'service       data', 'window        2026-12-28 01:00 to 04:00', 'reason        antenna upgrade'],
+    nodes: [
+      { id: 'start', label: 'Window proposed', sub: 'Planning request', type: 'start', row: 0, lane: 0, actor: P('Planner', 'Chat') },
+      { id: 'check', label: 'Check active outages', sub: 'Tool: tc_outage_check', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'draft', label: 'Draft the notice', sub: 'Function: Draft_Notice', type: 'tool', row: 2, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'Decision ready', sub: 'End', type: 'end', row: 3, lane: 0 },
+    ],
+    edges: [['start', 'check'], ['check', 'draft'], ['draft', 'end_ok']],
+  },
+  sla: {
+    n: 8, engine: 'inline', artemis: 'NW_SLA_Check', title: 'SLA check', who: 'Runs when a ticket ages',
+    summary: 'Compares the ticket age with its SLA target and names who to escalate to.',
+    branches: ['Past the target means breached. 75% used means at risk.'],
+    input: ['ticket_id     INC-20931', 'severity      major', 'minutes_open  200'],
+    nodes: [
+      { id: 'start', label: 'Ticket to check', sub: 'NOC request', type: 'start', row: 0, lane: 0, actor: P('NOC analyst', 'Chat') },
+      { id: 'sla', label: 'Evaluate the SLA', sub: 'Function: Evaluate_SLA', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'SLA result ready', sub: 'End', type: 'end', row: 2, lane: 0 },
+    ],
+    edges: [['start', 'sla'], ['sla', 'end_ok']],
+  },
+};
 
-function send(text) {
-  const sdk = $('agent-widget')?.getSDK?.();
-  if (!sdk) { $('#src-state').textContent = 'The chat is still loading. Try again in a moment.'; return; }
-  try { sdk.chat().send(text); } catch (e) { $('#src-state').textContent = 'Could not send: ' + clip(e?.message ?? e, 120); }
+/* ---------- Node behaviour. Each function returns { branch, log, task, timer, outcome } */
+const TASK = (role, roleLabel, subject, message, outcomes, fields = [], timeout = null) => ({ role, roleLabel, subject, message, outcomes, fields, timeout });
+const LOGIC = {
+  incident: {
+    start: () => ({}),
+    open: (r) => { const c = CAPTURE.incident; r.v.c = c; const prio = c.severity === 'critical' ? 'P1' : c.severity === 'major' ? 'P2' : 'P3'; r.v.prio = prio; r.v.sla = prio === 'P1' ? 60 : prio === 'P2' ? 240 : 1440; r.v.id = 'INC-261221-AL' + 'N'; return { log: ['Open_Incident', `${r.v.id}: ${prio} ${c.service} incident in ${c.area}, SLA ${r.v.sla} minutes`] }; },
+    gate: (r) => ({ branch: r.v.prio === 'P3' ? 'else' : 'major' }),
+    mgr: (r) => ({ task: TASK('comp', 'Duty manager', `Approve incident bridge: ${r.v.id}`, `${r.v.prio} ${r.v.c.service} incident in ${r.v.c.area}. About ${money(r.v.c.subs)} subscribers. SLA ${r.v.sla} minutes.`, [['Approve_Bridge', 'Open incident bridge'], ['Downgrade', 'Downgrade to P3', true]]) }),
+    notify: (r) => ({ log: ['Notify_Customers', `SMS, app push and status page: ${r.v.c.service} issue in ${r.v.c.area}, updates every ${r.v.prio === 'P1' ? 30 : 60} minutes`] }),
+    eng: (r) => ({ task: TASK('comp', 'Field engineer', `Restore service: ${r.v.id}`, `Fix the fault on ${r.v.c.tower} and report the result.`, [['Restored', 'Service restored'], ['Escalate', 'Escalate to vendor', true]]) }),
+    close: (r) => ({ log: ['Close_Incident', `${r.v.id} closed, post-incident review due in 5 working days`] }),
+    end_ok: (r) => ({ outcome: `Restored. ${r.v.id} is closed and a post-incident review is due.` }),
+    end_esc: (r) => ({ outcome: `Escalated. ${r.v.id} is with the vendor. Keep customers updated.` }),
+  },
+  dispatch: {
+    start: () => ({}),
+    kpi: (r) => { const c = CAPTURE.cell; r.v.c = c; const { loss, prb, drop } = c; let sev = 'normal'; if (loss >= 5 || drop >= 5 || prb >= 95) sev = 'critical'; else if (loss >= 2 || drop >= 2 || prb >= 85) sev = 'major'; else if (loss >= 1 || drop >= 1 || prb >= 75) sev = 'minor'; r.v.sev = sev; r.v.crew = (loss >= 2 && prb < 85) ? 'Transmission crew' : (drop >= 2 && prb < 85 ? 'RF optimisation crew' : 'RAN field crew'); r.v.cause = (loss >= 2 && prb < 85) ? 'Backhaul or transport fault. Loss is high while load is normal.' : prb >= 85 ? 'Congestion. Load is above the busy-hour limit.' : drop >= 2 ? 'RF fault. Check antenna tilt, feeder and neighbour list.' : 'KPIs within limits'; return { log: ['Evaluate_KPIs', `${c.tower}: ${sev}, loss ${loss}%, PRB ${prb}%, drops ${drop}%`] }; },
+    gate: (r) => ({ branch: (r.v.sev === 'major' || r.v.sev === 'critical') ? 'dispatch' : 'else' }),
+    noc: (r) => ({ task: TASK('comp', 'NOC', `Approve field dispatch: ${r.v.c.tower}`, `${r.v.c.tower} is ${r.v.sev.toUpperCase()}. ${r.v.cause} Crew: ${r.v.crew}.`, [['Approve_Dispatch', 'Approve dispatch'], ['Reject_Dispatch', 'Reject', true]]) }),
+    wo: (r) => { r.v.wo = `WO-${r.v.c.tower.replace(/[^A-Za-z0-9]/g, '')}-2612211`; return { log: ['Create_Work_Order', `${r.v.wo} for the ${r.v.crew}, SLA ${r.v.sev === 'critical' ? 4 : 8} hours`] }; },
+    end_ok: (r) => ({ outcome: `Dispatched. ${r.v.wo} is with the ${r.v.crew}.` }),
+    end_mon: (r) => ({ outcome: `Monitor only. ${r.v.c.tower} is within limits.` }),
+    end_rej: (r) => ({ outcome: `Rejected. No crew goes to ${r.v.c.tower}.` }),
+  },
+  retention: {
+    start: () => ({}),
+    flag: (r) => { r.v.c = CAPTURE.cust; return { log: ['Flag_Customer', `${r.v.c.name} (${r.v.c.msisdn}): churn risk ${r.v.c.risk}, score ${r.v.c.score}`] }; },
+    gate: (r) => ({ branch: r.v.c.risk === 'high' ? 'high' : 'else' }),
+    spec: (r) => ({ task: TASK('comp', 'Retention specialist', `Choose a retention offer: ${r.v.c.name}`, `${r.v.c.name} (${r.v.c.msisdn}) churn risk ${r.v.c.risk}, score ${r.v.c.score}. Best cross-sell offer: ${r.v.c.offer}.`, [['Bill_Credit', 'Bill credit'], ['Plan_Discount', 'Plan discount'], ['No_Offer', 'No offer', true]]) }),
+    send: (r) => ({ log: ['Send_Offer', `SMS and email to ${r.v.c.msisdn}: retention offer on the account, specialist calls within 24 hours`] }),
+    follow: (r) => ({ task: TASK('comp', 'Retention agent', `Follow up with ${r.v.c.name}`, 'Call the customer about the retention offer and report the answer.', [['Accepted', 'Offer accepted'], ['Declined', 'Offer declined', true]]) }),
+    queue: (r) => ({ log: ['Queue_Offer', `Offer queued for the next contact: ${r.v.c.offer}`] }),
+    end_ret: (r) => ({ outcome: `Retained. ${r.v.c.name} accepted the offer.` }),
+    end_lost: (r) => ({ outcome: `Still at risk. ${r.v.c.name} declined. Keep on the watch list.` }),
+    end_none: (r) => ({ outcome: 'No offer made. Keep on the watch list.' }),
+    end_q: (r) => ({ outcome: `Offer queued: ${r.v.c.offer}.` }),
+  },
+  insight: {
+    start: () => ({}),
+    an: (r) => {
+      const t = CAPTURE.convo.toLowerCase(); const has = (l) => l.filter((x) => t.includes(x));
+      const W = { 'switch to': 30, 'another operator': 30, 'competitor': 25, 'fed up': 20, 'third time': 18, 'again': 6, 'keeps dropping': 10, 'dropping': 8 };
+      let churn = 0; const sig = []; for (const k in W) if (t.includes(k)) { churn += W[k]; sig.push(k); }
+      churn = Math.min(100, churn); const risk = churn >= 60 ? 'high' : churn >= 30 ? 'medium' : 'low';
+      const opps = []; if (has(['travel', 'trip']).length) opps.push('Roaming pack for the trip'); if (has(['kids', 'family']).length) opps.push('Family plan with shared data'); if (has(['netflix', 'stream']).length) opps.push('Entertainment bundle');
+      r.v.risk = risk; r.v.churn = churn; r.v.opps = opps; r.v.sig = sig;
+      return { log: ['Analyse_Conversation', `churn ${risk} (${churn}/100), ${opps.length} opportunities, signals: ${sig.join(', ')}`] };
+    },
+    end_ok: (r) => ({ outcome: `Churn risk ${r.v.risk.toUpperCase()} (${r.v.churn}/100). ${r.v.risk === 'high' ? 'Retain first, no product pitch.' : 'Offer ' + r.v.opps[0] + '.'} Opportunities: ${r.v.opps.join(', ')}.` }),
+  },
+  outage: {
+    start: () => ({}),
+    check: (r) => { r.v.o = CAPTURE.outage; return { log: ['tc_outage_check', `${r.v.o.area}: ${r.v.o.service} ${r.v.o.status}, ETA ${r.v.o.eta}`] }; },
+    assess: (r) => { r.v.subs = Math.round(18400 * 0.35); return { log: ['Assess_Impact', `minor outage, about ${money(r.v.subs)} subscribers, track as P3`] }; },
+    end_ok: (r) => ({ outcome: `Minor ${r.v.o.service} outage in ${r.v.o.area}. About ${money(r.v.subs)} subscribers. Track as P3 and confirm the ETA.` }),
+  },
+  capacity: {
+    start: () => ({}),
+    plan: (r) => { const s = CAPTURE.sector; r.v.m = Math.ceil(Math.log(85 / s.peak) / Math.log(1 + s.growth / 100)); r.v.s = s; return { log: ['Forecast_Capacity', `${s.id}: peak ${s.peak}%, limit in about ${r.v.m} months, P2`] }; },
+    end_ok: (r) => ({ outcome: `${r.v.s.id} reaches the limit in about ${r.v.m} months. P2: add a carrier or refarm spectrum within 90 days.` }),
+  },
+  maintenance: {
+    start: () => ({}),
+    check: (r) => { r.v.o = CAPTURE.outage; r.v.m = CAPTURE.maint; return { log: ['tc_outage_check', `${r.v.o.area}: active ${r.v.o.service} outage (${r.v.o.status})`] }; },
+    draft: (r) => ({ log: ['Draft_Notice', `HOLD. Notice drafted for ${r.v.m.area}, ${r.v.m.start} to ${r.v.m.end}`] }),
+    end_ok: (r) => ({ outcome: `HOLD. Active ${r.v.o.service} outage in ${r.v.o.area}. Reschedule the ${r.v.m.reason}.` }),
+  },
+  sla: {
+    start: () => ({}),
+    sla: (r) => { const s = CAPTURE.sla; r.v.s = s; const T = { critical: 60, major: 240, minor: 1440 }[s.severity]; r.v.t = T; r.v.left = T - s.minutes; return { log: ['Evaluate_SLA', `${s.ticket}: ${Math.round(s.minutes / T * 100)}% of ${T} minutes used`] }; },
+    end_ok: (r) => ({ outcome: `${r.v.s.ticket} is at risk: ${r.v.left} minutes left. Warn the shift lead.` }),
+  },
+};
+
+/* ---------- Engine */
+let selected = 'incident';
+const runs = {};      // one run per workflow, kept in this page
+let layoutCache = {};
+
+function outEdges(w, id) { return WF[w].edges.filter((e) => e[0] === id); }
+function newRun(w) {
+  const run = { w, status: 'running', startedAt: Date.now(), steps: {}, taken: new Set(), v: {}, answers: {}, answered: [], tasks: [], timers: [], log: [], systems: new Set(), checklist: null, outcome: '', token: 0 };
+  run.mark = (id, st) => { run.steps[id] = { ...(run.steps[id] || {}), status: st }; if (selected === w) paint(); };
+  run.pushLog = (tool, detail) => { run.log.push({ at: new Date(), tool, detail }); if (tool.length) run.systems.add(tool); if (selected === w) renderSide(); };
+  return run;
+}
+async function startRun(w) {
+  const run = newRun(w); runs[w] = run; run.token = Date.now();
+  selected = w; renderAll();
+  await pump(run, 'start');
+}
+async function pump(run, id) {
+  const w = run.w; const token = run.token;
+  while (id) {
+    if (run.token !== token) return;
+    const node = WF[w].nodes.find((n) => n.id === id);
+    run.mark(id, 'running'); await sleep(420);
+    if (run.token !== token) return;
+    const res = await LOGIC[w][id](Object.assign(run, { v: run.v }), run) || {};
+    if (res.log) run.pushLog(res.log[0], res.log[1]);
+    if (res.task) { run.mark(id, 'waiting'); run.tasks.push({ id, ...res.task, openedAt: new Date() }); run.status = 'waiting'; renderAll(); return; }
+    if (res.timer) { run.mark(id, 'waiting'); run.timers.push({ id, label: res.timer.label, openedAt: new Date() }); run.status = 'waiting'; renderAll(); return; }
+    run.steps[id] = { ...(run.steps[id] || {}), status: 'completed', branch: res.branch || null };
+    if (res.outcome) { finish(run, res.outcome); return; }
+    id = nextNode(run, id, res.branch);
+    run.status = 'running';
+  }
+}
+function nextNode(run, id, branch) {
+  const edges = outEdges(run.w, id);
+  const e = (branch != null ? edges.find((x) => x[2] === branch) || edges.find((x) => x[2] === 'else') : edges[0]);
+  if (!e) return null;
+  run.taken.add(`${e[0]}>${e[1]}>${e[2] || ''}`);
+  return e[1];
+}
+function finish(run, outcome) {
+  run.status = 'completed'; run.outcome = outcome; run.endedAt = Date.now();
+  WF[run.w].nodes.forEach((n) => { if (!run.steps[n.id]) run.steps[n.id] = { status: 'skipped' }; });
+  renderAll();
+}
+function answer(run, taskId, outcomeId, outcomeLabel, values, comment, meta) {
+  const t = run.tasks.find((x) => x.id === taskId); if (!t) return;
+  run.tasks = run.tasks.filter((x) => x.id !== taskId);
+  run.answers[taskId] = { decision: outcomeId, values, comment };
+  run.answered.push({ id: taskId, role: t.role, roleLabel: t.roleLabel, subject: t.subject, choice: outcomeLabel, values, comment, meta, at: new Date() });
+  run.steps[taskId] = { status: 'completed', branch: outcomeId };
+  const e = outEdges(run.w, taskId).find((x) => x[2] === outcomeId);
+  if (!e) { finish(run, 'Finished.'); return; }
+  run.taken.add(`${e[0]}>${e[1]}>${e[2] || ''}`);
+  run.status = 'running'; renderAll();
+  pump(run, e[1]);
+}
+function skipTimer(run, id) {
+  run.timers = run.timers.filter((x) => x.id !== id);
+  run.steps[id] = { status: 'completed', branch: null };
+  const e = outEdges(run.w, id)[0]; run.taken.add(`${e[0]}>${e[1]}>${e[2] || ''}`);
+  run.status = 'running'; renderAll(); pump(run, e[1]);
 }
 
-
-/* The SDK has no inline mode. Its shadow root is open, so an adopted style sheet makes it fill the panel. */
-const EMBED_CSS = `
-  :host{position:absolute!important;inset:0!important;z-index:1!important;--primary:#000!important;--primary-hover:#000!important;--primary-foreground:#fff!important;--send-bg:#000!important;--send-hover:#000!important;--send-fg:#fff!important;--header-bg:#fff!important;--header-text:#000!important;--user-bubble:#000!important;--user-bubble-text:#fff!important;--assistant-bubble:#F8F6F1!important;--assistant-bubble-text:#000!important;--font:'Inter Tight',Arial,sans-serif!important}
-  [class*="avatar"],[class*="logo"],.message-avatar,.bot-avatar,.message>img,.message-row>img{display:none!important}
-  .header-title{font-size:0!important}.header-title::after{content:"Network Ops";font-size:15px;font-weight:600}
-  .widget-container{width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:12px!important;box-shadow:none!important;animation:none!important}
-  .panel-launcher,.resize-handle,.minimize-btn,.maximize-btn,.live-sync-notice,.mode-toggle,.header-actions,.attach-btn-wrapper,.attach-btn{display:none!important}
-  .header{border-bottom:1px solid #E8E8E8!important}
-  .messages{padding-left:14px!important;padding-right:14px!important}
-  .message{max-width:86%!important;line-height:1.5!important}.message.user{border:1px solid #000!important}
-  .input-area{margin:8px 20px 18px!important;border-color:#B9B9B9!important}.input-area:focus-within{border-color:#000!important;box-shadow:none!important}
-  table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:6px 0;font-size:12.5px}
-  th{text-align:left;font-weight:600;border-bottom:2px solid #000}th,td{padding:6px 10px 6px 0;border-bottom:1px solid #E8E8E8;vertical-align:top}
-`;
-function embedWidget() {
-  const w = $('agent-widget'); if (!w?.shadowRoot || w.dataset.embedded) return Boolean(w?.dataset.embedded);
-  const sheet = new CSSStyleSheet(); sheet.replaceSync(EMBED_CSS);
-  w.shadowRoot.adoptedStyleSheets = [...w.shadowRoot.adoptedStyleSheets, sheet]; w.dataset.embedded = '1'; w.open?.();
-  w.addEventListener('chat-closed', () => setTimeout(() => w.open?.(), 400));
-  return true;
+/* ---------- Left list */
+function renderCards() {
+  const root = $('#cards'); root.innerHTML = '';
+  for (const [k, w] of Object.entries(WF)) {
+    const c = el('article', `wf${k === selected ? ' sel' : ''}`);
+    const top = el('div', 'wf-top'); const t = el('div'); const h = el('h3', null, w.title);
+    t.append(h, el('div', 'who', w.who)); top.append(el('span', 'wf-n', `0${w.n}`), t);
+    const more = el('div', 'more'); more.append(el('p', null, w.summary));
+    const ul = el('ul'); w.branches.forEach((b) => ul.append(el('li', null, b))); more.append(ul);
+    const inp = el('div', 'input'); inp.innerHTML = w.input.map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>'); more.append(inp);
+    const r = runs[k]; const btn = el('button', 'btn', r ? 'Start a new run →' : 'Start run →'); btn.type = 'button';
+    btn.disabled = Boolean(r && r.status !== 'completed');
+    if (btn.disabled) btn.textContent = 'Running…';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); startRun(k); });
+    more.append(btn, el('div', 'runline', r ? `Run started ${clock(new Date(r.startedAt))} · ${statusText(r)}` : `Artemis workflow ${w.artemis}`));
+    c.append(top, more);
+    c.addEventListener('click', () => { selected = k; renderAll(); });
+    root.append(c);
+  }
 }
+const statusText = (r) => (r.status === 'completed' ? 'Completed' : r.status === 'waiting' ? 'Waiting for someone' : 'Running');
 
-/* Feed */
-const turns = $('#turns');
-function addTurn(kind, title, text, tag) {
-  $('#feed-empty').hidden = true;
-  const t = el('div', 'turn'); const w = el('div', 'who'); w.append(el('i'), document.createTextNode(title)); t.append(w);
-  if (text) t.append(el('p', null, text));
-  if (tag) t.append(el('span', 'tag', tag));
-  turns.prepend(t);
+/* ---------- Diagram */
+const NW = 232, NH = 54, LANE = 276, ROW = 90, PAD = 26;
+function layout(w) {
+  const def = WF[w]; const pos = {};
+  for (const n of def.nodes) pos[n.id] = { x: PAD + n.lane * LANE, y: 34 + n.row * ROW, n };
+  const rows = Math.max(...def.nodes.map((n) => n.row)), lanes = Math.max(...def.nodes.map((n) => n.lane));
+  return { pos, width: PAD * 2 + lanes * LANE + NW, height: 34 + rows * ROW + NH + PAD };
 }
-$('#clear-feed').onclick = () => { turns.textContent = ''; $('#feed-empty').hidden = false; };
-
-let bound = null, lastAgent = null; const seen = new Set();
-function bind() {
-  const sdk = $('agent-widget')?.getSDK?.();
-  if (!sdk || sdk === bound) return; bound = sdk;
-  const chat = sdk.chat();
-  chat.on('message', (m) => {
-    const text = typeof m.content === 'string' ? m.content : '';
-    if (!text.trim() || seen.has(m.id)) return; seen.add(m.id);
-    if (m.role === 'user') { pendingWf = queuedWf; queuedWf = null; addTurn('u', 'You', clip(text, 180)); }
-    else if (m.role === 'assistant') {
-      const agent = (m.metadata?.agentName || '').replace(/_/g, ' ');
-      if (agent && lastAgent && agent !== lastAgent) addTurn('h', 'Hand-off', `${lastAgent} → ${agent}`);
-      if (agent) lastAgent = agent;
-      const tag = pendingWf ? `Workflow · ${pendingWf.wf} · ${pendingWf.eng}` : (agent || '');
-      addTurn('a', agent || 'Assistant', clip(text, 220), tag); pendingWf = null;
+function route(s, t, key, counts) {
+  const cx = (p) => p.x + NW / 2;
+  const off = () => { const n = counts[key] = (counts[key] || 0) + 1; const k = Math.ceil((n - 1) / 2) * 6; return (n % 2 ? 1 : -1) * k; };
+  if (s.n.lane === t.n.lane && t.n.row === s.n.row + 1) return { d: `M${cx(s)},${s.y + NH} L${cx(t)},${t.y}`, lx: cx(s) + 8, ly: s.y + NH + 16, anchor: 'start' };
+  if (s.n.row === t.n.row) { const r = t.n.lane > s.n.lane; const x1 = r ? s.x + NW : s.x, x2 = r ? t.x : t.x + NW; return { d: `M${x1},${s.y + NH / 2} L${x2},${t.y + NH / 2}`, lx: (x1 + x2) / 2, ly: s.y + NH / 2 - 6, anchor: 'middle' }; }
+  if (t.n.lane > s.n.lane) { const gap = s.x + NW + (LANE - NW) / 2 + off(); return { d: `M${s.x + NW},${s.y + NH / 2} L${gap},${s.y + NH / 2} L${gap},${t.y + NH / 2} L${t.x},${t.y + NH / 2}`, lx: s.x + NW + 4, ly: s.y + NH / 2 - 6, anchor: 'start' }; }
+  const gap = t.x + NW + (LANE - NW) / 2 + off();
+  if (t.n.lane === s.n.lane) return { d: `M${s.x + NW},${s.y + NH / 2} L${gap},${s.y + NH / 2} L${gap},${t.y - 12} L${cx(t)},${t.y - 12} L${cx(t)},${t.y}`, lx: s.x + NW + 4, ly: s.y + NH / 2 - 6, anchor: 'start' };
+  return { d: `M${cx(s)},${s.y + NH} L${cx(s)},${s.y + NH + 12} L${gap},${s.y + NH + 12} L${gap},${t.y - 12} L${cx(t)},${t.y - 12} L${cx(t)},${t.y}`, lx: cx(s) + 6, ly: s.y + NH + 24, anchor: 'start' };
+}
+function drawGraph() {
+  const w = selected; const def = WF[w]; const svg = $('#graph'); svg.innerHTML = '';
+  $('#g-title').textContent = `${def.title} · ${def.artemis}`;
+  const { pos, width, height } = layout(w);
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`); svg.setAttribute('width', width);
+  const eg = sv('g'), lg = sv('g'), ng = sv('g'); svg.append(eg, lg, ng);
+  const counts = {};
+  for (const [f, t, h, label] of def.edges) {
+    const s = pos[f], d = pos[t]; const r = route(s, d, `${Math.min(s.n.lane, d.n.lane)}`, counts);
+    const p = sv('path', { d: r.d, class: 'edge' }); p.dataset.k = `${f}>${t}>${h || ''}`; eg.append(p);
+    if (label) {
+      const wd = label.length * 5.6 + 10; const x = r.anchor === 'middle' ? r.lx - wd / 2 : r.lx - 2;
+      lg.append(sv('rect', { x, y: r.ly - 11, width: wd, height: 14, rx: 4, class: 'elabel-bg' }));
+      const tx = sv('text', { x: r.anchor === 'middle' ? r.lx : r.lx + 3, y: r.ly, 'text-anchor': r.anchor === 'middle' ? 'middle' : 'start', class: 'elabel' }, label); tx.dataset.k = p.dataset.k; lg.append(tx);
     }
-  });
+  }
+  const loopNode = pos.loop, childNode = pos.draft;
+  if (loopNode && childNode && w === 'outreach') eg.append(sv('path', { d: `M${loopNode.x + NW},${loopNode.y + NH / 2} L${childNode.x},${childNode.y + NH / 2}`, class: 'edge child' }));
+  for (const [id, p] of Object.entries(pos)) {
+    const g = sv('g', { class: `node${p.n.child ? ' child' : ''}`, transform: `translate(${p.x},${p.y})` }); g.dataset.id = id;
+    const rx = p.n.type === 'end' || p.n.type === 'decision' || p.n.type === 'start' ? 27 : 10;
+    g.append(sv('rect', { width: NW, height: NH, rx, class: 'box' }));
+    const icon = p.n.type === 'person' ? '◉' : p.n.type === 'decision' ? '◆' : p.n.type === 'end' ? '■' : p.n.type === 'delay' ? '◷' : '●';
+    g.append(sv('text', { x: 14, y: 24, class: 'ns' }, icon));
+    const lt = sv('text', { x: 32, y: 24, class: 'nl' }, p.n.label); g.append(lt);
+    g.append(sv('text', { x: 32, y: 42, class: 'ns' }, p.n.sub));
+    ng.append(g);
+    if (p.n.actor) {
+      let tx = 10;
+      const pill = (text, cls) => { const gg = sv('g', { class: `pill ${cls}` }); const rc = sv('rect', { x: tx, y: -8, height: 15, rx: 7.5 }); const t2 = sv('text', { x: tx + 7, y: 3 }, text); gg.append(rc, t2); g.append(gg); const wd = t2.getComputedTextLength() + 14; rc.setAttribute('width', wd); tx += wd + 4; };
+      pill(p.n.actor[1], p.n.actor[0]); if (p.n.actor[2]) pill(p.n.actor[2], 'ch');
+    }
+    if (lt.getComputedTextLength() > NW - 40) { lt.setAttribute('textLength', NW - 40); lt.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  }
+  paint();
 }
-customElements.whenDefined('agent-widget').then(() => { setInterval(() => { embedWidget(); bind(); }, 300); });
+function paint() {
+  const run = runs[selected];
+  document.querySelectorAll('#graph .node').forEach((n) => { const st = run?.steps[n.dataset.id]?.status || ''; n.setAttribute('class', `node${n.classList.contains('child') ? ' child' : ''} ${st}`); });
+  document.querySelectorAll('#graph .edge[data-k], #graph .elabel').forEach((p) => {
+    const taken = run?.taken.has(p.dataset.k); p.setAttribute('class', `${p.tagName === 'path' ? 'edge' : 'elabel'}${taken ? ' taken' : ''}`);
+  });
+  const state = $('#g-state');
+  if (!run) { state.className = 'state'; state.textContent = 'Not started'; }
+  else if (run.status === 'completed') { state.className = 'state completed'; state.textContent = 'Completed'; }
+  else if (run.status === 'waiting') { state.className = 'state waiting'; state.textContent = 'Waiting for someone'; }
+  else { state.className = 'state running'; state.textContent = 'Running'; }
+  const out = $('#g-outcome'); out.style.display = run?.status === 'completed' ? 'block' : 'none'; out.textContent = run?.outcome ? `Outcome: ${run.outcome}` : '';
+  $('#g-foot').textContent = run ? `Run started ${clock(new Date(run.startedAt))} · Artemis workflow ${WF[selected].artemis} v1.0.0 · ${WF[selected].engine === 'durable' ? 'long-running' : 'short'}` : 'Press Start run. Each step lights up as the workflow runs. Grey branches are paths not taken.';
+}
 
-$('#new-chat').onclick = () => { localStorage.clear(); sessionStorage.clear(); location.reload(); };
+/* ---------- Right: inbox, checklist, log */
+function renderSide() {
+  const root = $('#side'); const run = runs[selected]; root.innerHTML = '';
+  if (!run) { root.append(el('div', 'empty', 'When the workflow needs a person, a card appears here. Answer it and the run moves on.')); return; }
+  // Summary on top when finished
+  if (run.status === 'completed') {
+    const s = el('div', 'summary'); s.append(el('div', 'label', 'Run summary'), el('h3', null, run.outcome));
+    const dl = el('dl', 'answer'); const add = (k, v) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); };
+    const secs = Math.round((run.endedAt - run.startedAt) / 1000); add('Time taken', `${secs} s in this demo`);
+    add('People answered', run.answered.map((a) => `${a.roleLabel}: ${a.choice}`).join(' · '));
+    add('Systems used', [...run.systems].join(', '));
+    const done = Object.values(run.steps).filter((x) => x.status === 'completed').length, skip = Object.values(run.steps).filter((x) => x.status === 'skipped').length;
+    add('Steps', `${done} completed, ${skip} not needed on this path`);
+    s.append(dl); root.append(s);
+  }
+  // Open tasks
+  for (const t of run.tasks) root.append(taskCard(run, t));
+  for (const t of run.timers) {
+    const c = el('div', 'task timer'); const who = el('div', 'who'); who.append(Object.assign(el('span', 'tg sys', 'Timer'))); c.append(who, el('h3', null, 'The workflow is waiting'), el('p', null, t.label));
+    const b = el('button', 'btn small', 'Skip the wait →'); b.type = 'button'; b.addEventListener('click', () => skipTimer(run, t.id)); c.append(b); root.append(c);
+  }
+  if (!run.tasks.length && !run.timers.length && run.status !== 'completed') root.append(el('div', 'empty', 'The workflow is working. Cards for people appear here.'));
+  // Answered
+  if (run.answered.length) {
+    root.append(el('div', 'section', 'Answered'));
+    for (const a of [...run.answered].reverse()) {
+      const c = el('div', 'task done'); const who = el('div', 'who'); who.append(el('span', `tg ${a.role === 'rm' ? 'rm' : 'comp'}`, a.roleLabel), el('span', 'stamp', clock(a.at)));
+      c.append(who, el('h3', null, a.subject)); const dl = el('dl', 'answer'); dl.append(el('dt', null, 'Decision'), el('dd', null, a.choice));
+      for (const [k, v] of Object.entries(a.values || {})) if (v) dl.append(el('dt', null, k.replace(/_/g, ' ')), el('dd', null, v));
+      if (a.comment) dl.append(el('dt', null, 'Comment'), el('dd', null, a.comment)); if (a.meta) dl.append(el('dt', null, 'AI said'), el('dd', null, `${a.meta.ai} · ${a.meta.override ? 'overridden by the approver' : 'followed'}`)); c.append(dl); root.append(c);
+    }
+  }
+  // Checklist
+  if (run.checklist) {
+    root.append(el('div', 'section', `Case checklist · ${run.v.cs.case_id}`));
+    const ul = el('ul', 'check-list'); for (const [item, st] of run.checklist) { const li = el('li'); li.append(el('span', null, item), el('span', `s ${st}`, st)); ul.append(li); } root.append(ul);
+  }
+  // Log
+  if (run.log.length) {
+    root.append(el('div', 'section', 'Run log'));
+    const ul = el('ul', 'log'); for (const l of [...run.log].reverse()) { const li = el('li'); const d = el('div'); const b = el('b', null, l.tool); d.append(b, document.createTextNode(` · ${l.detail}`)); li.append(el('time', null, clock(l.at)), d); ul.append(li); } root.append(ul);
+  }
+}
+/* ---------- Decision packs: what the approver sees before deciding.
+   Facts come from the sample data. The AI recommendation is simulated: rules written over those facts. */
+const lastAnswer = (run, id) => run.answered.find((a) => a.id === id);
+const say = (a, none) => (a ? `${a.choice}${a.comment ? `: ${a.comment}` : ''}` : none);
+const AI = (decision, label, confidence, headline, reasons, watch, comment, fieldDefaults) => ({ decision, label, confidence, headline, reasons, watch, comment, fieldDefaults });
+const PACKS = {
+  incident: {
+    mgr: (run) => ({
+      facts: [['Incident', run.v.id], ['Area', run.v.c.area], ['Service', run.v.c.service], ['Priority', `${run.v.prio} · SLA ${run.v.sla} minutes`], ['Subscribers', money(run.v.c.subs)]],
+      tables: [{ title: 'How the priority is set', head: ['Severity', 'Priority'], rows: [['Critical', 'P1, 60 minutes'], ['Major', 'P2, 240 minutes'], ['Minor', 'P3, 1440 minutes']] }],
+      ai: AI('Approve_Bridge', 'Open incident bridge', 'High', 'Open the bridge. Over 10,000 subscribers have no data.',
+        ['Major severity with a large customer base.', 'The SLA is 4 hours.'], ['Confirm the field engineer is on site.', 'Post the first customer update within the hour.'], 'Bridge opened. Major data incident with over 10,000 subscribers.'),
+    }),
+    eng: (run) => ({ facts: [['Incident', run.v.id], ['Tower', run.v.c.tower], ['Approved by', say(lastAnswer(run, 'mgr'), 'Not needed for P3')]], tables: [], ai: null }),
+  },
+  dispatch: {
+    noc: (run) => ({
+      facts: [['Tower', run.v.c.tower], ['Severity', run.v.sev], ['Crew', run.v.crew], ['Cause', run.v.cause]],
+      tables: [{ title: 'KPIs against the limits', head: ['KPI', 'Value'], rows: [['Packet loss, major at 2%', `${run.v.c.loss}%`], ['PRB load, major at 85%', `${run.v.c.prb}%`], ['Dropped calls, major at 2%', `${run.v.c.drop}%`]] }],
+      ai: AI('Approve_Dispatch', 'Approve dispatch', 'High', 'Approve. Loss is high while load is normal, which points to the backhaul.',
+        ['Packet loss is above the major limit.', 'Load is normal, so it is not congestion.'], ['Confirm the transmission crew has fibre test gear.'], 'Approved. Backhaul fault suspected. Send the transmission crew.'),
+    }),
+  },
+  retention: {
+    spec: (run) => ({
+      facts: [['Customer', `${run.v.c.name} · ${run.v.c.msisdn}`], ['Churn risk', `${run.v.c.risk} · ${run.v.c.score}/100`], ['Best cross-sell', run.v.c.offer]],
+      tables: [{ title: 'Signals in the conversation', head: ['Signal', 'Weight'], rows: [['Switch to another operator', '30'], ['Competitor offer', '25'], ['Fed up, third time', '38'], ['Repeated drops', '18']] }],
+      ai: AI('Bill_Credit', 'Bill credit', 'Medium', 'Offer a bill credit now. Do not pitch the roaming pack yet.',
+        ['The service fault caused the anger.', 'A credit answers the fault directly.'], ['Pitch the roaming pack after the fault is fixed.'], 'Bill credit approved. Fault caused repeated drops. Pitch roaming later.'),
+    }),
+    follow: (run) => ({ facts: [['Customer', run.v.c.name], ['Offer', say(lastAnswer(run, 'spec'), 'n/a')]], tables: [], ai: null }),
+  },
+};
+const said = say;
+function packFor(run, t) { const f = PACKS[run.w]?.[t.id]; return f ? f(run, t) : { facts: [], tables: [], ai: null }; }
+function timeline(run) {
+  const rows = run.log.map((l) => ({ at: l.at, who: 'System', text: `${l.tool}: ${l.detail}` }));
+  for (const a of run.answered) rows.push({ at: a.at, who: a.roleLabel, text: `${a.subject}: ${a.choice}${a.comment ? ` (${a.comment})` : ''}` });
+  return rows.sort((x, y) => x.at - y.at);
+}
+
+/* ---------- Inbox card: short, with the AI suggestion and a button to open the full review */
+function taskCard(run, t) {
+  const pack = packFor(run, t);
+  const c = el('div', 'task'); const who = el('div', 'who'); who.append(el('span', `tg ${t.role === 'rm' ? 'rm' : 'comp'}`, t.roleLabel), el('span', 'stamp', `Waiting since ${clock(t.openedAt)}`));
+  c.append(who, el('h3', null, t.subject), el('p', null, t.message));
+  if (pack.ai) {
+    const a = el('div', 'ai-line'); a.append(el('span', 'ai-tag', 'AI suggests'), el('b', null, pack.ai.label), el('span', 'ai-conf', `${pack.ai.confidence} confidence`)); c.append(a);
+  }
+  const b = el('button', 'btn small', 'Review and decide →'); b.type = 'button'; b.addEventListener('click', () => openDrawer(run, t)); c.append(b);
+  if (t.timeout) { const sk = el('button', 'btn ghost small', `Skip ahead: ${t.timeout.label.toLowerCase()}`); sk.type = 'button'; sk.style.marginLeft = '6px'; sk.addEventListener('click', () => answer(run, t.id, t.timeout.outcome, t.timeout.outcomeLabel, {}, t.timeout.note, null)); c.append(sk); }
+  return c;
+}
+
+/* ---------- Review drawer: everything the approver needs, then a decision with a required comment */
+let drawerTask = null; let drawerPick = null;
+function openDrawer(run, t) { drawerTask = { w: run.w, id: t.id }; drawerPick = t.outcomes.length === 1 ? t.outcomes[0][0] : null; renderDrawer(); }
+function closeDrawer() { drawerTask = null; renderDrawer(); }
+function syncDrawer() {
+  if (!drawerTask) return;
+  const run = runs[drawerTask.w];
+  if (!run || selected !== drawerTask.w || !run.tasks.find((x) => x.id === drawerTask.id)) { drawerTask = null; renderDrawer(); }
+}
+function dTable(tb) {
+  const wrap = el('div'); wrap.append(el('div', 'section', tb.title));
+  const t = el('table', 'checks'); const h = el('tr'); tb.head.forEach((x) => h.append(el('th', null, x))); const th = el('thead'); th.append(h); t.append(th);
+  const body = el('tbody'); for (const r of tb.rows) { const tr = el('tr'); r.forEach((v, i) => tr.append(el('td', i === 1 && tb.head[1] === 'Status' ? 'r' : '', String(v)))); body.append(tr); }
+  t.append(body); wrap.append(t); return wrap;
+}
+function renderDrawer() {
+  const d = $('#drawer'); const bd = $('#backdrop');
+  if (!drawerTask) { d.hidden = true; bd.hidden = true; d.innerHTML = ''; return; }
+  const run = runs[drawerTask.w]; const t = run.tasks.find((x) => x.id === drawerTask.id); if (!t) { drawerTask = null; d.hidden = true; bd.hidden = true; return; }
+  const pack = packFor(run, t); d.hidden = false; bd.hidden = false; d.innerHTML = '';
+  const head = el('div', 'd-head'); const x = el('button', 'btn ghost small', 'Close'); x.type = 'button'; x.addEventListener('click', closeDrawer);
+  const hw = el('div', 'who'); hw.append(el('span', `tg ${t.role === 'rm' ? 'rm' : 'comp'}`, t.roleLabel), el('span', 'stamp', `Waiting since ${clock(t.openedAt)}`));
+  const ht = el('div'); ht.append(hw, el('h2', null, t.subject), el('p', 'd-msg', t.message)); head.append(ht, x); d.append(head);
+  const body = el('div', 'd-body'); d.append(body);
+
+  if (pack.ai) {
+    const a = el('div', 'ai-box'); const top = el('div', 'ai-top'); top.append(el('span', 'ai-tag', 'AI recommendation'), el('span', 'ai-conf', `${pack.ai.confidence} confidence`));
+    a.append(top, el('div', 'ai-dec', pack.ai.label), el('p', 'ai-head', pack.ai.headline));
+    a.append(el('div', 'label', 'Why'));
+    const ul = el('ul'); pack.ai.reasons.forEach((r) => ul.append(el('li', null, r))); a.append(ul);
+    a.append(el('div', 'label', 'Watch out for'));
+    const ul2 = el('ul'); pack.ai.watch.forEach((r) => ul2.append(el('li', null, r))); a.append(ul2);
+    a.append(el('p', 'ai-note', 'Simulated decision support: rules over the captured data. The person decides.'));
+    body.append(a);
+  } else {
+    body.append(el('div', 'ai-box none', 'No AI recommendation for this step. The answer depends on what the person reports.'));
+  }
+  if (pack.facts.length) {
+    body.append(el('div', 'section', 'Key facts'));
+    const dl = el('dl', 'facts'); for (const [k, v] of pack.facts) dl.append(el('dt', null, k), el('dd', null, v)); body.append(dl);
+  }
+  if (t.checks && t.checks.length) body.append(dTable({ title: 'Pre-trade checks', head: ['Check', 'Result'], rows: t.checks.map((k) => [`${k.check}: ${k.detail}`, k.result]) }));
+  for (const tb of pack.tables) body.append(dTable(tb));
+  const tl = timeline(run);
+  if (tl.length) {
+    body.append(el('div', 'section', 'What happened so far'));
+    const ul = el('ul', 'log wide'); for (const r of tl) { const li = el('li'); li.append(el('time', null, clock(r.at)), Object.assign(el('div'), { innerHTML: '' })); const dv = li.lastChild; dv.append(el('b', null, r.who), document.createTextNode(` · ${r.text}`)); ul.append(li); } body.append(ul);
+  }
+
+  // Decision
+  const dec = el('div', 'd-decide'); dec.append(el('div', 'section', 'Your decision'));
+  const inputs = {};
+  for (const f of t.fields || []) {
+    const wrap = el('div', 'field'); wrap.append(el('label', null, f.label)); let i;
+    if (f.type === 'select') { i = el('select'); (f.options || []).forEach((o) => { const op = el('option', null, o); op.value = o; i.append(op); }); const dflt = pack.ai?.fieldDefaults?.[f.name]; if (dflt) i.value = dflt; } else { i = el('textarea'); }
+    inputs[f.name] = i; wrap.append(i); if (pack.ai?.fieldDefaults?.[f.name]) wrap.append(el('div', 'hint', `Set to the AI suggestion: ${pack.ai.fieldDefaults[f.name]}. Change it if you prefer.`)); dec.append(wrap);
+  }
+  const seg = el('div', 'choices'); const warn = el('div', 'override'); warn.style.display = 'none';
+  const wrap = el('div', 'field'); wrap.append(el('label', null, 'Comment (required for every decision)'));
+  const cm = el('textarea'); cm.placeholder = 'Say what you checked and why you decided this way.'; cm.style.minHeight = '84px'; wrap.append(cm);
+  const useAi = pack.ai ? el('button', 'btn ghost small', 'Use the AI comment') : null; if (useAi) { useAi.type = 'button'; useAi.addEventListener('click', () => { cm.value = pack.ai.comment; if (!drawerPick) pick(pack.ai.decision); upd(); }); wrap.append(useAi); }
+  const err = el('div', 'err'); err.style.display = 'none'; const need = el('div', 'hint');
+  const submit = el('button', 'btn', 'Submit decision'); submit.type = 'button'; submit.disabled = true;
+  const btns = {};
+  function pick(id) { drawerPick = id; Object.entries(btns).forEach(([k, b]) => b.classList.toggle('on', k === id)); upd(); }
+  function upd() {
+    const ok = drawerPick && cm.value.trim().length >= 8; submit.disabled = !ok;
+    need.textContent = ok ? '' : (!drawerPick ? 'Pick a decision above to continue.' : 'Add a comment of at least 8 characters to continue.');
+    const diff = pack.ai && drawerPick && drawerPick !== pack.ai.decision; warn.style.display = diff ? 'block' : 'none';
+    if (diff) warn.textContent = `This differs from the AI recommendation (${pack.ai.label}). Say why in the comment.`;
+  }
+  t.outcomes.forEach(([id, label]) => { const b = el('button', 'btn ghost seg', label); b.type = 'button'; b.addEventListener('click', () => pick(id)); btns[id] = b; seg.append(b); });
+  if (drawerPick) { Object.entries(btns).forEach(([k, b]) => b.classList.toggle('on', k === drawerPick)); }
+  cm.addEventListener('input', upd);
+  submit.addEventListener('click', () => {
+    if (!drawerPick) return; if (cm.value.trim().length < 8) { err.textContent = 'Add a comment of at least a few words.'; err.style.display = 'block'; return; }
+    const label = t.outcomes.find((o) => o[0] === drawerPick)[1]; const values = Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value]));
+    const meta = pack.ai ? { ai: pack.ai.label, override: drawerPick !== pack.ai.decision } : null;
+    drawerTask = null; renderDrawer(); answer(run, t.id, drawerPick, label, values, cm.value.trim(), meta);
+  });
+  dec.append(el('label', 'lbl', 'Decision'), seg, warn, wrap, err, submit, need); body.append(dec);
+  upd();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+$('#backdrop').addEventListener('click', closeDrawer);
+
+function renderAll() { renderCards(); drawGraph(); renderSide(); syncDrawer(); }
+$('#reset').addEventListener('click', () => { if (runs[selected]) { runs[selected].token = 0; delete runs[selected]; } renderAll(); });
+renderAll();
 </script>
 </body>
 </html>
