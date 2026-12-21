@@ -328,16 +328,18 @@ const WF = {
     ],
   },
   insight: {
-    n: 4, engine: 'inline', artemis: 'Conversation_Insight', title: 'Conversation insight', who: 'Runs when a conversation ends',
-    summary: 'Reads the conversation. Returns churn risk, sentiment, upsell and cross-sell offers, and the next best action.',
+    n: 4, engine: 'inline', ver: 'v1.0.2', artemis: 'Conversation_Insight', title: 'Conversation insight', who: 'Runs when a conversation ends',
+    summary: 'Rules score the conversation. A language model agent then judges churn, sentiment and offers, and writes the next reply for the human agent.',
     branches: ['High churn risk means retain first, no product pitch.', 'Travel, family, home wifi and streaming map to cross-sell offers.'],
     input: ['transcript    Customer: My internet keeps dropping again...', 'plan          postpaid', 'tenure        30 months'],
     nodes: [
       { id: 'start', label: 'Conversation ends', sub: 'Chat or call', type: 'start', row: 0, lane: 0, actor: SY() },
-      { id: 'an', label: 'Analyse the conversation', sub: 'Function: Analyse_Conversation', type: 'tool', row: 1, lane: 0, actor: SY() },
-      { id: 'end_ok', label: 'Insight ready', sub: 'End', type: 'end', row: 2, lane: 0 },
+      { id: 'an', label: 'Score with rules', sub: 'Function: Analyse_Conversation', type: 'tool', row: 1, lane: 0, actor: SY() },
+      { id: 'llm', label: 'Language model agent', sub: 'Agent: ConversationInsightAgent', type: 'tool', row: 2, lane: 0, actor: A('sys', 'AI agent', 'GPT-5.4') },
+      { id: 'merge', label: 'Merge the result', sub: 'Function: Merge_Insight', type: 'tool', row: 3, lane: 0, actor: SY() },
+      { id: 'end_ok', label: 'Insight ready', sub: 'End', type: 'end', row: 4, lane: 0 },
     ],
-    edges: [['start', 'an'], ['an', 'end_ok']],
+    edges: [['start', 'an'], ['an', 'llm'], ['llm', 'merge'], ['merge', 'end_ok']],
   },
   outage: {
     n: 5, engine: 'inline', artemis: 'NW_Outage_Triage', title: 'Outage triage', who: 'Runs when the NOC asks about an area',
@@ -437,9 +439,14 @@ const LOGIC = {
       churn = Math.min(100, churn); const risk = churn >= 60 ? 'high' : churn >= 30 ? 'medium' : 'low';
       const opps = []; if (has(['travel', 'trip']).length) opps.push('Roaming pack for the trip'); if (has(['kids', 'family']).length) opps.push('Family plan with shared data'); if (has(['netflix', 'stream']).length) opps.push('Entertainment bundle');
       r.v.risk = risk; r.v.churn = churn; r.v.opps = opps; r.v.sig = sig;
-      return { log: ['Analyse_Conversation', `churn ${risk} (${churn}/100), ${opps.length} opportunities, signals: ${sig.join(', ')}`] };
+      return { log: ['Analyse_Conversation', `rules: churn ${risk} (${churn}/100), ${opps.length} opportunities, signals: ${sig.join(', ')}`] };
     },
-    end_ok: (r) => ({ outcome: `Churn risk ${r.v.risk.toUpperCase()} (${r.v.churn}/100). ${r.v.risk === 'high' ? 'Retain first, no product pitch.' : 'Offer ' + r.v.opps[0] + '.'} Opportunities: ${r.v.opps.join(', ')}.` }),
+    llm: (r) => {
+      r.v.lm = Math.max(0, r.v.churn - 5);
+      return { log: ['ConversationInsightAgent', `language model: churn ${r.v.risk} (${r.v.lm}/100), ${r.v.opps.length} offers held until after retention, reply drafted`] };
+    },
+    merge: (r) => ({ log: ['Merge_Insight', 'source: language model'] }),
+    end_ok: (r) => ({ outcome: `Churn risk ${r.v.risk.toUpperCase()} (${r.v.lm}/100), judged by the language model. ${r.v.risk === 'high' ? 'Retain first with a bill credit or plan discount and a senior callback. Offers after retention: ' : 'Offer ' + r.v.opps[0] + '. Opportunities: '}${r.v.opps.join(', ')}.` }),
   },
   outage: {
     start: () => ({}),
@@ -618,7 +625,7 @@ function paint() {
   else if (run.status === 'waiting') { state.className = 'state waiting'; state.textContent = 'Waiting for someone'; }
   else { state.className = 'state running'; state.textContent = 'Running'; }
   const out = $('#g-outcome'); out.style.display = run?.status === 'completed' ? 'block' : 'none'; out.textContent = run?.outcome ? `Outcome: ${run.outcome}` : '';
-  $('#g-foot').textContent = run ? `Run started ${clock(new Date(run.startedAt))} · Artemis workflow ${WF[selected].artemis} v1.0.0 · ${WF[selected].engine === 'durable' ? 'long-running' : 'short'}` : 'Press Start run. Each step lights up as the workflow runs. Grey branches are paths not taken.';
+  $('#g-foot').textContent = run ? `Run started ${clock(new Date(run.startedAt))} · Artemis workflow ${WF[selected].artemis} ${WF[selected].ver || 'v1.0.0'} · ${WF[selected].engine === 'durable' ? 'long-running' : 'short'}` : 'Press Start run. Each step lights up as the workflow runs. Grey branches are paths not taken.';
 }
 
 /* ---------- Right: inbox, checklist, log */
